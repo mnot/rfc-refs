@@ -278092,6 +278092,7 @@ parental agent and acted on depending on local policy.</p>
     <stream>IETF</stream>
     <area>wit</area>
     <wg_acronym>nfsv4</wg_acronym>
+    <errata-url>https://www.rfc-editor.org/errata/rfc7863</errata-url>
     <doi>10.17487/RFC7863</doi>
   </rfc-entry>
   <rfc-entry>
@@ -357929,6 +357930,7 @@ configurations required to deliver them.</p>
     <stream>IETF</stream>
     <area>rtg</area>
     <wg_acronym>lsr</wg_acronym>
+    <errata-url>https://www.rfc-editor.org/errata/rfc9843</errata-url>
     <doi>10.17487/RFC9843</doi>
   </rfc-entry>
   <rfc-entry>
@@ -366253,6 +366255,7 @@ implementations to interoperate with each other.</p>
     <stream>IETF</stream>
     <area>rtg</area>
     <wg_acronym>teas</wg_acronym>
+    <errata-url>https://www.rfc-editor.org/errata/rfc10057</errata-url>
     <doi>10.17487/RFC10057</doi>
   </rfc-entry>
   <rfc-entry>
