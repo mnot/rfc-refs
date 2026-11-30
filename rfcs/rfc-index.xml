@@ -366301,6 +366301,55 @@ implementations to interoperate with each other.</p>
     <doi>10.17487/RFC10063</doi>
   </rfc-entry>
   <rfc-entry>
+    <doc-id>RFC10064</doc-id>
+    <title>A YANG Data Model for the RFC 9543 Network Slice Service</title>
+    <author>
+      <name>B. Wu</name>
+    </author>
+    <author>
+      <name>D. Dhody</name>
+    </author>
+    <author>
+      <name>R. Rokui</name>
+    </author>
+    <author>
+      <name>T. Saad</name>
+    </author>
+    <author>
+      <name>J. Mullooly</name>
+    </author>
+    <date>
+      <month>November</month>
+      <year>2026</year>
+    </date>
+    <format>
+      <file-format>HTML</file-format>
+      <file-format>TXT</file-format>
+      <file-format>PDF</file-format>
+      <file-format>XML</file-format>
+    </format>
+    <page-count>113</page-count>
+    <keywords>
+      <kw>network slicing</kw>
+      <kw>IETF network slice</kw>
+      <kw>NSC</kw>
+      <kw>service model</kw>
+      <kw>5G network slicing</kw>
+      <kw>service demarcation point</kw>
+      <kw>SDP</kw>
+    </keywords>
+    <abstract>
+      <p>This document defines a YANG data model for RFC 9543 Network Slice Service. The model can be used in the Network Slice Service Interface between a customer and a provider that offers RFC 9543 Network Slice Services.</p>
+    </abstract>
+    <draft>draft-ietf-teas-ietf-network-slice-nbi-yang-26</draft>
+    <current-status>PROPOSED STANDARD</current-status>
+    <publication-status>PROPOSED STANDARD</publication-status>
+    <stream>IETF</stream>
+    <area>rtg</area>
+    <wg_acronym>teas</wg_acronym>
+    <doi>10.17487/RFC10064</doi>
+  </rfc-entry>
+  <rfc-entry>
     <doc-id>RFC10065</doc-id>
     <title>A YANG Data Model and RADIUS Extension for Policy-Based Network Access Control</title>
     <author>
@@ -366789,6 +366838,53 @@ implementations to interoperate with each other.</p>
     <area>sec</area>
     <wg_acronym>lamps</wg_acronym>
     <doi>10.17487/RFC10082</doi>
+  </rfc-entry>
+  <rfc-entry>
+    <doc-id>RFC10083</doc-id>
+    <title>A YANG Data Model for Automatic Multicast Tunneling (AMT)</title>
+    <author>
+      <name>Y. Liu</name>
+      <title>Editor</title>
+    </author>
+    <author>
+      <name>C. Lin</name>
+      <title>Editor</title>
+    </author>
+    <author>
+      <name>Z. Zhang</name>
+    </author>
+    <author>
+      <name>X. Geng</name>
+    </author>
+    <author>
+      <name>V. Kumar Nagaraj</name>
+    </author>
+    <date>
+      <month>November</month>
+      <year>2026</year>
+    </date>
+    <format>
+      <file-format>HTML</file-format>
+      <file-format>TXT</file-format>
+      <file-format>PDF</file-format>
+      <file-format>XML</file-format>
+    </format>
+    <page-count>39</page-count>
+    <keywords>
+      <kw>YANG</kw>
+      <kw>AMT</kw>
+    </keywords>
+    <abstract>
+      <p>This document defines a YANG data model for the management of&#13;
+   Automatic Multicast Tunneling (AMT) protocol operations.</p>
+    </abstract>
+    <draft>draft-ietf-mboned-amt-yang-09</draft>
+    <current-status>PROPOSED STANDARD</current-status>
+    <publication-status>PROPOSED STANDARD</publication-status>
+    <stream>IETF</stream>
+    <area>ops</area>
+    <wg_acronym>mboned</wg_acronym>
+    <doi>10.17487/RFC10083</doi>
   </rfc-entry>
   <rfc-entry>
     <doc-id>RFC10087</doc-id>

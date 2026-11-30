@@ -5,7 +5,7 @@
                              RFC INDEX
                            -------------
 
-(CREATED ON: 11/26/2026.)
+(CREATED ON: 11/30/2026.)
 
 This file contains citations for all RFCs in numeric order.
 
@@ -42921,6 +42921,11 @@ See the RFC Editor Web page http://www.rfc-editor.org
       E. Shryane, S. Konstantaras. November 2026. (Format: HTML, TXT,
       PDF, XML) (Status: PROPOSED STANDARD) (DOI: 10.17487/RFC10063)
 
+10064 A YANG Data Model for the RFC 9543 Network Slice Service. B. Wu, D.
+      Dhody, R. Rokui, T. Saad, J. Mullooly. November 2026. (Format:
+      HTML, TXT, PDF, XML) (Status: PROPOSED STANDARD) (DOI:
+      10.17487/RFC10064)
+
 10065 A YANG Data Model and RADIUS Extension for Policy-Based Network
       Access Control. Q. Ma, Ed., Q. Wu, M. Boucadair, Ed., D. King.
       October 2026. (Format: HTML, TXT, PDF, XML) (Status: PROPOSED
@@ -42974,6 +42979,11 @@ See the RFC Editor Web page http://www.rfc-editor.org
       for Use in the Cryptographic Message Syntax (CMS). M. Ounsworth, J.
       Gray, J. Klaußner, D. Van Geest. November 2026. (Format: HTML, TXT,
       PDF, XML) (Status: PROPOSED STANDARD) (DOI: 10.17487/RFC10082)
+
+10083 A YANG Data Model for Automatic Multicast Tunneling (AMT). Y. Liu,
+      Ed., C. Lin, Ed., Z. Zhang, X. Geng, V. Kumar Nagaraj. November
+      2026. (Format: HTML, TXT, PDF, XML) (Status: PROPOSED STANDARD)
+      (DOI: 10.17487/RFC10083)
 
 10087 Extensible Provisioning Protocol (EPP) Transport over QUIC. J. Yao,
       H. Li, M. Zhang, D. Keathley, J. Gould. November 2026. (Format:
