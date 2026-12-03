@@ -367148,6 +367148,40 @@ implementations to interoperate with each other.</p>
     <doi>10.17487/RFC10087</doi>
   </rfc-entry>
   <rfc-entry>
+    <doc-id>RFC10088</doc-id>
+    <title>Communicating Proxy Configurations in Provisioning Domains</title>
+    <author>
+      <name>T. Pauly</name>
+    </author>
+    <author>
+      <name>D. Damjanovic</name>
+    </author>
+    <author>
+      <name>Y. Rosomakho</name>
+    </author>
+    <date>
+      <month>December</month>
+      <year>2026</year>
+    </date>
+    <format>
+      <file-format>HTML</file-format>
+      <file-format>TXT</file-format>
+      <file-format>PDF</file-format>
+      <file-format>XML</file-format>
+    </format>
+    <page-count>22</page-count>
+    <abstract>
+      <p>This document defines a mechanism for accessing provisioning domain information associated with a proxy, such as other proxy URIs that support different protocols and information about which destinations are accessible using a proxy.</p>
+    </abstract>
+    <draft>draft-ietf-intarea-proxy-config-14</draft>
+    <current-status>PROPOSED STANDARD</current-status>
+    <publication-status>PROPOSED STANDARD</publication-status>
+    <stream>IETF</stream>
+    <area>int</area>
+    <wg_acronym>intarea</wg_acronym>
+    <doi>10.17487/RFC10088</doi>
+  </rfc-entry>
+  <rfc-entry>
     <doc-id>RFC10090</doc-id>
     <title>BGP Usage for Software-Defined WAN (SD-WAN) Overlay Networks</title>
     <author>
