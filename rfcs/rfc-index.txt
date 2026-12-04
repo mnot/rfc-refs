@@ -5,7 +5,7 @@
                              RFC INDEX
                            -------------
 
-(CREATED ON: 12/02/2026.)
+(CREATED ON: 12/04/2026.)
 
 This file contains citations for all RFCs in numeric order.
 
@@ -33813,8 +33813,8 @@ See the RFC Editor Web page http://www.rfc-editor.org
      (DOI: 10.17487/RFC8039)
 
 8040 RESTCONF Protocol. A. Bierman, M. Bjorklund, K. Watsen. January
-     2017. (Format: TXT, HTML) (Updated by RFC8527) (Status: PROPOSED
-     STANDARD) (DOI: 10.17487/RFC8040)
+     2017. (Format: TXT, HTML) (Updated by RFC8527, RFC10099) (Status:
+     PROPOSED STANDARD) (DOI: 10.17487/RFC8040)
 
 8041 Use Cases and Operational Experience with Multipath TCP. O.
      Bonaventure, C. Paasch, G. Detal. January 2017. (Format: TXT, HTML)
@@ -35978,7 +35978,8 @@ See the RFC Editor Web page http://www.rfc-editor.org
 8526 NETCONF Extensions to Support the Network Management Datastore
      Architecture. M. Bjorklund, J. Schoenwaelder, P. Shafer, K. Watsen,
      R. Wilton. March 2019. (Format: TXT, HTML) (Updates RFC6241,
-     RFC7950) (Status: PROPOSED STANDARD) (DOI: 10.17487/RFC8526)
+     RFC7950) (Updated by RFC10099) (Status: PROPOSED STANDARD) (DOI:
+     10.17487/RFC8526)
 
 8527 RESTCONF Extensions to Support the Network Management Datastore
      Architecture. M. Bjorklund, J. Schoenwaelder, P. Shafer, K. Watsen,
@@ -43031,6 +43032,11 @@ See the RFC Editor Web page http://www.rfc-editor.org
       Anchors. J. Snijders, T. Buehler, T. de Kock. November 2026.
       (Format: HTML, TXT, PDF, XML) (Updates RFC8630) (Status: PROPOSED
       STANDARD) (DOI: 10.17487/RFC10097)
+
+10099 YANG Metadata Annotation for the Immutable Flag. Q. Ma, Ed., Q. Wu,
+      B. Lengyel, Ed., H. Li. December 2026. (Format: HTML, TXT, PDF,
+      XML) (Updates RFC8040, RFC8526) (Status: PROPOSED STANDARD) (DOI:
+      10.17487/RFC10099)
 
 10102 Guidance to Avoid Carrying Resource Public Key Infrastructure
       (RPKI) Validation States in BGP Path Attributes. J. Snijders, T.
