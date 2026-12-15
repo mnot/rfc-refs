@@ -25371,6 +25371,7 @@
     <current-status>UNKNOWN</current-status>
     <publication-status>UNKNOWN</publication-status>
     <stream>Legacy</stream>
+    <errata-url>https://www.rfc-editor.org/errata/rfc1027</errata-url>
     <doi>10.17487/RFC1027</doi>
   </rfc-entry>
   <rfc-entry>
@@ -25501,6 +25502,7 @@
     <current-status>UNKNOWN</current-status>
     <publication-status>UNKNOWN</publication-status>
     <stream>Legacy</stream>
+    <errata-url>https://www.rfc-editor.org/errata/rfc1032</errata-url>
     <doi>10.17487/RFC1032</doi>
   </rfc-entry>
   <rfc-entry>
@@ -241294,6 +241296,7 @@ implement, it is optional to invoke.  [STANDARDS-TRACK]</p>
     <stream>IETF</stream>
     <area>int</area>
     <wg_acronym>dnsext</wg_acronym>
+    <errata-url>https://www.rfc-editor.org/errata/rfc6895</errata-url>
     <doi>10.17487/RFC6895</doi>
   </rfc-entry>
   <rfc-entry>
@@ -310609,6 +310612,7 @@ a standard manner throughout an autonomous system.</p>
     <stream>IETF</stream>
     <area>sec</area>
     <wg_acronym>tls</wg_acronym>
+    <errata-url>https://www.rfc-editor.org/errata/rfc8701</errata-url>
     <doi>10.17487/RFC8701</doi>
   </rfc-entry>
   <rfc-entry>
@@ -342196,6 +342200,7 @@ metric.</p>
     <stream>IETF</stream>
     <area>ops</area>
     <wg_acronym>dnsop</wg_acronym>
+    <errata-url>https://www.rfc-editor.org/errata/rfc9460</errata-url>
     <doi>10.17487/RFC9460</doi>
   </rfc-entry>
   <rfc-entry>
@@ -348126,6 +348131,7 @@ been incorporated into this document. This document obsoletes RFC
     <stream>IETF</stream>
     <area>rtg</area>
     <wg_acronym>pce</wg_acronym>
+    <errata-url>https://www.rfc-editor.org/errata/rfc9603</errata-url>
     <doi>10.17487/RFC9603</doi>
   </rfc-entry>
   <rfc-entry>
@@ -363408,6 +363414,7 @@ implementations to interoperate with each other.</p>
     <stream>IETF</stream>
     <area>sec</area>
     <wg_acronym>tls</wg_acronym>
+    <errata-url>https://www.rfc-editor.org/errata/rfc9973</errata-url>
     <doi>10.17487/RFC9973</doi>
   </rfc-entry>
   <rfc-entry>
