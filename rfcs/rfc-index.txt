@@ -5,7 +5,7 @@
                              RFC INDEX
                            -------------
 
-(CREATED ON: 12/14/2026.)
+(CREATED ON: 12/16/2026.)
 
 This file contains citations for all RFCs in numeric order.
 
@@ -43000,6 +43000,10 @@ See the RFC Editor Web page http://www.rfc-editor.org
 10084 Quality of Outcome (QoO). B. I. Teigen Monclair, M. Olden, I.
       Kunze, Ed.. November 2026. (Format: HTML, TXT, PDF, XML) (Status:
       INFORMATIONAL) (DOI: 10.17487/RFC10084)
+
+10085 BGP Flow Specification Redirect-to-IP Action. J. Haas, W.
+      Henderickx, A. Simpson. December 2026. (Format: HTML, TXT, PDF,
+      XML) (Status: PROPOSED STANDARD) (DOI: 10.17487/RFC10085)
 
 10086 Adaptive Subscription to YANG Notifications. Q. Wu, P. Liu, Q. Ma,
       W. Wang, Z. Niu. November 2026. (Format: HTML, TXT, PDF, XML)
