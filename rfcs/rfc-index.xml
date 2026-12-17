@@ -364200,6 +364200,7 @@ implementations to interoperate with each other.</p>
     <stream>IETF</stream>
     <area>rtg</area>
     <wg_acronym>mpls</wg_acronym>
+    <errata-url>https://www.rfc-editor.org/errata/rfc9994</errata-url>
     <doi>10.17487/RFC9994</doi>
   </rfc-entry>
   <rfc-entry>
@@ -367356,6 +367357,121 @@ implementations to interoperate with each other.</p>
     <doi>10.17487/RFC10091</doi>
   </rfc-entry>
   <rfc-entry>
+    <doc-id>RFC10092</doc-id>
+    <title>OAuth Identity and Authorization Chaining Across Domains</title>
+    <author>
+      <name>A. Schwenkschuster</name>
+    </author>
+    <author>
+      <name>P. Kasselman</name>
+    </author>
+    <author>
+      <name>K. Burgin</name>
+    </author>
+    <author>
+      <name>M. Jenkins</name>
+    </author>
+    <author>
+      <name>B. Campbell</name>
+    </author>
+    <author>
+      <name>A. Parecki</name>
+    </author>
+    <date>
+      <month>December</month>
+      <year>2026</year>
+    </date>
+    <format>
+      <file-format>HTML</file-format>
+      <file-format>TXT</file-format>
+      <file-format>PDF</file-format>
+      <file-format>XML</file-format>
+    </format>
+    <page-count>23</page-count>
+    <keywords>
+      <kw>token exchange</kw>
+      <kw>JWT authorization grant</kw>
+      <kw>assertion</kw>
+      <kw>cross-domain</kw>
+      <kw>trust domain</kw>
+      <kw>identity chaining</kw>
+      <kw>authorization chaining</kw>
+      <kw>claims transcription</kw>
+      <kw>workload identity</kw>
+    </keywords>
+    <abstract>
+      <p>This specification describes a mechanism for preserving identity and
+   authorization information across trust domains that use the OAuth 2.0
+   Framework.  A JSON Web Token (JWT) authorization grant, obtained
+   through an intra-domain OAuth 2.0 Token Exchange, facilitates the
+   cross-domain acquisition of an access token.  The relevant identity
+   and authorization information is chained throughout the flow by being
+   conveyed in the respective artifacts exchanged at each step of the
+   process.  Chaining across multiple domains is achieved by using the
+   same protocol every time a trust domain boundary is crossed.</p>
+    </abstract>
+    <draft>draft-ietf-oauth-identity-chaining-17</draft>
+    <current-status>PROPOSED STANDARD</current-status>
+    <publication-status>PROPOSED STANDARD</publication-status>
+    <stream>IETF</stream>
+    <area>sec</area>
+    <wg_acronym>oauth</wg_acronym>
+    <doi>10.17487/RFC10092</doi>
+  </rfc-entry>
+  <rfc-entry>
+    <doc-id>RFC10093</doc-id>
+    <title>BGP Next Hop-Dependent Characteristics Attribute</title>
+    <author>
+      <name>B. Decraene</name>
+      <title>Editor</title>
+    </author>
+    <author>
+      <name>K. Kompella</name>
+    </author>
+    <author>
+      <name>S. Krier</name>
+    </author>
+    <author>
+      <name>S. Mohanty</name>
+    </author>
+    <author>
+      <name>J. Scudder</name>
+      <title>Editor</title>
+    </author>
+    <author>
+      <name>K. Wang</name>
+    </author>
+    <author>
+      <name>B. Wen</name>
+    </author>
+    <date>
+      <month>December</month>
+      <year>2026</year>
+    </date>
+    <format>
+      <file-format>HTML</file-format>
+      <file-format>TXT</file-format>
+      <file-format>PDF</file-format>
+      <file-format>XML</file-format>
+    </format>
+    <page-count>17</page-count>
+    <keywords>
+      <kw>bgp</kw>
+      <kw>nhc</kw>
+    </keywords>
+    <abstract>
+      <p>RFC 5492 allows a BGP speaker to advertise its capabilities to a peer. When a route is propagated beyond the immediate peer, it is useful to allow certain characteristics to be conveyed further. In particular, it is useful to advertise forwarding-plane features.</p>
+      <p>This specification defines a BGP transitive attribute to carry such information: the Next Hop-Dependent Characteristics Attribute (NHC). Unlike the capabilities defined by RFC 5492, the characteristics conveyed in the NHC apply solely to the routes advertised by the BGP UPDATE that contains the particular NHC.</p>
+    </abstract>
+    <draft>draft-ietf-idr-nhc-07</draft>
+    <current-status>PROPOSED STANDARD</current-status>
+    <publication-status>PROPOSED STANDARD</publication-status>
+    <stream>IETF</stream>
+    <area>rtg</area>
+    <wg_acronym>idr</wg_acronym>
+    <doi>10.17487/RFC10093</doi>
+  </rfc-entry>
+  <rfc-entry>
     <doc-id>RFC10094</doc-id>
     <title>Clarifying Segment Routing over IPv6 (SRv6) Segment Identifier (SID) List Processing</title>
     <author>
@@ -367544,7 +367660,56 @@ implementations to interoperate with each other.</p>
     <stream>IETF</stream>
     <area>ops</area>
     <wg_acronym>netmod</wg_acronym>
+    <errata-url>https://www.rfc-editor.org/errata/rfc10099</errata-url>
     <doi>10.17487/RFC10099</doi>
+  </rfc-entry>
+  <rfc-entry>
+    <doc-id>RFC10101</doc-id>
+    <title>Virtual Private Network (VPN) Prefix Outbound Route Filter (ORF) for BGP-4</title>
+    <author>
+      <name>W. Wang</name>
+    </author>
+    <author>
+      <name>A. Wang</name>
+    </author>
+    <author>
+      <name>H. Wang</name>
+    </author>
+    <author>
+      <name>G. Mishra</name>
+    </author>
+    <author>
+      <name>J. Dong</name>
+    </author>
+    <date>
+      <month>December</month>
+      <year>2026</year>
+    </date>
+    <format>
+      <file-format>HTML</file-format>
+      <file-format>TXT</file-format>
+      <file-format>PDF</file-format>
+      <file-format>XML</file-format>
+    </format>
+    <page-count>30</page-count>
+    <keywords>
+      <kw>VPN Prefix ORF</kw>
+      <kw>VPN Prefix Quota</kw>
+      <kw>Intra-Domain</kw>
+      <kw>Sender</kw>
+      <kw>Receiver</kw>
+      <kw>VPN Prefix ORF Encoding</kw>
+    </keywords>
+    <abstract>
+      <p>This document defines an experimental specification for a new type of Outbound Route Filter (ORF), known as the Virtual Private Network (VPN) Prefix ORF. The VPN Prefix ORF mechanism is applicable when VPN routes from different VPN Routing and Forwarding (VRF) instances are exchanged through a single shared Border Gateway Protocol (BGP) session. The purpose of the VPN Prefix ORF mechanism is to control the overload of VPN routes based on Route Distinguisher (RD), Route Target (RT), and other necessary routing information. This mechanism is applicable to intra-domain scenarios.</p>
+    </abstract>
+    <draft>draft-ietf-idr-vpn-prefix-orf-45</draft>
+    <current-status>EXPERIMENTAL</current-status>
+    <publication-status>EXPERIMENTAL</publication-status>
+    <stream>IETF</stream>
+    <area>rtg</area>
+    <wg_acronym>idr</wg_acronym>
+    <doi>10.17487/RFC10101</doi>
   </rfc-entry>
   <rfc-entry>
     <doc-id>RFC10102</doc-id>
