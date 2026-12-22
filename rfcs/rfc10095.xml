@@ -1,0 +1,497 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rfc xmlns:xi="http://www.w3.org/2001/XInclude" version="3" ipr="trust200902" docName="draft-ietf-httpapi-privacy-06" category="bcp" consensus="true" submissionType="IETF" xml:lang="en" number="10095" tocInclude="true" sortRefs="true" symRefs="true" prepTime="2026-12-21T18:04:34" indexInclude="true" scripts="Common,Latin" tocDepth="3">
+  <link href="https://datatracker.ietf.org/doc/draft-ietf-httpapi-privacy-06" rel="prev"/>
+  <link href="https://dx.doi.org/10.17487/rfc10095" rel="alternate"/>
+  <link href="urn:issn:2070-1721" rel="alternate"/>
+  <front>
+    <title abbrev="Protecting Credentials with HTTP APIs">Protecting Credentials with HTTP APIs</title>
+    <seriesInfo name="RFC" value="10095" stream="IETF"/>
+    <seriesInfo name="BCP" value="249" stream="IETF"/>
+    <author fullname="Rich Salz" initials="R." surname="Salz">
+      <organization showOnFrontPage="true">Akamai Technologies</organization>
+      <address>
+        <email>rsalz@akamai.com</email>
+      </address>
+    </author>
+    <author fullname="Mike Bishop" initials="M." surname="Bishop">
+      <organization showOnFrontPage="true">Akamai Technologies</organization>
+      <address>
+        <email>mbishop@evequefou.be</email>
+      </address>
+    </author>
+    <author fullname="Marius Kleidl" initials="M." surname="Kleidl">
+      <organization showOnFrontPage="true">Transloadit</organization>
+      <address>
+        <email>ietf@mariuskleidl.net</email>
+      </address>
+    </author>
+    <date month="12" year="2026"/>
+    <area>WIT</area>
+    <workgroup>httpapi</workgroup>
+    <keyword>password</keyword>
+    <keyword>credentials</keyword>
+    <keyword>api-key</keyword>
+    <keyword>cleartext</keyword>
+    <abstract pn="section-abstract">
+      <t indent="0" pn="section-abstract-1">Redirecting HTTP requests to HTTPS is a common pattern for human-facing web
+resources.
+When this is done for authenticated HTTP API traffic, client credentials are
+exposed to the network.
+This document
+discusses the pitfalls of the redirect approach
+and makes deployment recommendations for authenticated
+HTTP APIs. It does not specify a protocol.</t>
+    </abstract>
+    <boilerplate>
+      <section anchor="status-of-memo" numbered="false" removeInRFC="false" toc="exclude" pn="section-boilerplate.1">
+        <name slugifiedName="name-status-of-this-memo">Status of This Memo</name>
+        <t indent="0" pn="section-boilerplate.1-1">
+            This memo documents an Internet Best Current Practice.
+        </t>
+        <t indent="0" pn="section-boilerplate.1-2">
+            This document is a product of the Internet Engineering Task Force
+            (IETF).  It represents the consensus of the IETF community.  It has
+            received public review and has been approved for publication by
+            the Internet Engineering Steering Group (IESG).  Further information
+            on BCPs is available in Section 2 of RFC 7841.
+        </t>
+        <t indent="0" pn="section-boilerplate.1-3">
+            Information about the current status of this document, any
+            errata, and how to provide feedback on it may be obtained at
+            <eref target="https://www.rfc-editor.org/info/rfc10095" brackets="none"/>.
+        </t>
+      </section>
+      <section anchor="copyright" numbered="false" removeInRFC="false" toc="exclude" pn="section-boilerplate.2">
+        <name slugifiedName="name-copyright-notice">Copyright Notice</name>
+        <t indent="0" pn="section-boilerplate.2-1">
+            Copyright (c) 2026 IETF Trust and the persons identified as the
+            document authors. All rights reserved.
+        </t>
+        <t indent="0" pn="section-boilerplate.2-2">
+            This document is subject to BCP 78 and the IETF Trust's Legal
+            Provisions Relating to IETF Documents
+            (<eref target="https://trustee.ietf.org/license-info" brackets="none"/>) in effect on the date of
+            publication of this document. Please review these documents
+            carefully, as they describe your rights and restrictions with
+            respect to this document. Code Components extracted from this
+            document must include Revised BSD License text as described in
+            Section 4.e of the Trust Legal Provisions and are provided without
+            warranty as described in the Revised BSD License.
+        </t>
+      </section>
+    </boilerplate>
+    <toc>
+      <section anchor="toc" numbered="false" removeInRFC="false" toc="exclude" pn="section-toc.1">
+        <name slugifiedName="name-table-of-contents">Table of Contents</name>
+        <ul bare="true" empty="true" indent="2" spacing="compact" pn="section-toc.1-1">
+          <li pn="section-toc.1-1.1">
+            <t indent="0" keepWithNext="true" pn="section-toc.1-1.1.1"><xref derivedContent="1" format="counter" sectionFormat="of" target="section-1"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-introduction">Introduction</xref></t>
+            <ul bare="true" empty="true" indent="2" spacing="compact" pn="section-toc.1-1.1.2">
+              <li pn="section-toc.1-1.1.2.1">
+                <t indent="0" keepWithNext="true" pn="section-toc.1-1.1.2.1.1"><xref derivedContent="1.1" format="counter" sectionFormat="of" target="section-1.1"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-requirements-language">Requirements Language</xref></t>
+              </li>
+            </ul>
+          </li>
+          <li pn="section-toc.1-1.2">
+            <t indent="0" pn="section-toc.1-1.2.1"><xref derivedContent="2" format="counter" sectionFormat="of" target="section-2"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-server-recommendations">Server Recommendations</xref></t>
+            <ul bare="true" empty="true" indent="2" spacing="compact" pn="section-toc.1-1.2.2">
+              <li pn="section-toc.1-1.2.2.1">
+                <t indent="0" keepWithNext="true" pn="section-toc.1-1.2.2.1.1"><xref derivedContent="2.1" format="counter" sectionFormat="of" target="section-2.1"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-pre-connection-redirects">Pre-Connection Redirects</xref></t>
+              </li>
+              <li pn="section-toc.1-1.2.2.2">
+                <t indent="0" pn="section-toc.1-1.2.2.2.1"><xref derivedContent="2.2" format="counter" sectionFormat="of" target="section-2.2"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-connection-blocking">Connection Blocking</xref></t>
+              </li>
+              <li pn="section-toc.1-1.2.2.3">
+                <t indent="0" pn="section-toc.1-1.2.2.3.1"><xref derivedContent="2.3" format="counter" sectionFormat="of" target="section-2.3"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-credential-restriction">Credential Restriction</xref></t>
+              </li>
+              <li pn="section-toc.1-1.2.2.4">
+                <t indent="0" pn="section-toc.1-1.2.2.4.1"><xref derivedContent="2.4" format="counter" sectionFormat="of" target="section-2.4"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-disclosure-response">Disclosure Response</xref></t>
+                <ul bare="true" empty="true" indent="2" spacing="compact" pn="section-toc.1-1.2.2.4.2">
+                  <li pn="section-toc.1-1.2.2.4.2.1">
+                    <t indent="0" pn="section-toc.1-1.2.2.4.2.1.1"><xref derivedContent="2.4.1" format="counter" sectionFormat="of" target="section-2.4.1"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-credential-revocation">Credential Revocation</xref></t>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li pn="section-toc.1-1.3">
+            <t indent="0" pn="section-toc.1-1.3.1"><xref derivedContent="3" format="counter" sectionFormat="of" target="section-3"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-client-recommendations">Client Recommendations</xref></t>
+            <ul bare="true" empty="true" indent="2" spacing="compact" pn="section-toc.1-1.3.2">
+              <li pn="section-toc.1-1.3.2.1">
+                <t indent="0" pn="section-toc.1-1.3.2.1.1"><xref derivedContent="3.1" format="counter" sectionFormat="of" target="section-3.1"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-implement-relevant-protocol">Implement Relevant Protocols</xref></t>
+              </li>
+              <li pn="section-toc.1-1.3.2.2">
+                <t indent="0" pn="section-toc.1-1.3.2.2.1"><xref derivedContent="3.2" format="counter" sectionFormat="of" target="section-3.2"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-respect-credential-restrict">Respect Credential Restrictions</xref></t>
+              </li>
+              <li pn="section-toc.1-1.3.2.3">
+                <t indent="0" pn="section-toc.1-1.3.2.3.1"><xref derivedContent="3.3" format="counter" sectionFormat="of" target="section-3.3"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-disallow-insecure-by-defaul">Disallow Insecure by Default</xref></t>
+              </li>
+            </ul>
+          </li>
+          <li pn="section-toc.1-1.4">
+            <t indent="0" pn="section-toc.1-1.4.1"><xref derivedContent="4" format="counter" sectionFormat="of" target="section-4"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-security-considerations">Security Considerations</xref></t>
+          </li>
+          <li pn="section-toc.1-1.5">
+            <t indent="0" pn="section-toc.1-1.5.1"><xref derivedContent="5" format="counter" sectionFormat="of" target="section-5"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-iana-considerations">IANA Considerations</xref></t>
+          </li>
+          <li pn="section-toc.1-1.6">
+            <t indent="0" pn="section-toc.1-1.6.1"><xref derivedContent="6" format="counter" sectionFormat="of" target="section-6"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-references">References</xref></t>
+            <ul bare="true" empty="true" indent="2" spacing="compact" pn="section-toc.1-1.6.2">
+              <li pn="section-toc.1-1.6.2.1">
+                <t indent="0" pn="section-toc.1-1.6.2.1.1"><xref derivedContent="6.1" format="counter" sectionFormat="of" target="section-6.1"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-normative-references">Normative References</xref></t>
+              </li>
+              <li pn="section-toc.1-1.6.2.2">
+                <t indent="0" pn="section-toc.1-1.6.2.2.1"><xref derivedContent="6.2" format="counter" sectionFormat="of" target="section-6.2"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-informative-references">Informative References</xref></t>
+              </li>
+            </ul>
+          </li>
+          <li pn="section-toc.1-1.7">
+            <t indent="0" pn="section-toc.1-1.7.1"><xref derivedContent="" format="none" sectionFormat="of" target="section-appendix.a"/><xref derivedContent="" format="title" sectionFormat="of" target="name-acknowledgments">Acknowledgments</xref></t>
+          </li>
+          <li pn="section-toc.1-1.8">
+            <t indent="0" pn="section-toc.1-1.8.1"><xref derivedContent="" format="none" sectionFormat="of" target="section-appendix.b"/><xref derivedContent="" format="title" sectionFormat="of" target="name-authors-addresses">Authors' Addresses</xref></t>
+          </li>
+        </ul>
+      </section>
+    </toc>
+  </front>
+  <middle>
+    <section anchor="introduction" numbered="true" removeInRFC="false" toc="include" pn="section-1">
+      <name slugifiedName="name-introduction">Introduction</name>
+      <t indent="0" pn="section-1-1">It is a common pattern for HTTP servers to prefer serving resources over HTTPS.
+Because HTTPS uses TLS, clients receive authentication of the server and
+confidentiality of the resource bodies supplied by the server.</t>
+      <t indent="0" pn="section-1-2">In order to implement this preference, HTTP servers often listen for unencrypted
+requests and respond with a 3xx status code directing the client to the
+equivalent resource over an encrypted connection. For unauthenticated web
+browsing, this is a reasonable user experience bridge. Users often type bare
+hostnames (not URIs) into a user agent; if the user agent defaults to an
+unencrypted connection, the server can correct this default and require the use
+of encryption. This pattern is so well established that many HTTP server and
+intermediary implementations have a prominently displayed option to enable it
+automatically.</t>
+      <t indent="0" pn="section-1-3">When client authentication is used, more care must be taken. The client's
+initial request may include a Bearer token or other credential (such as
+a Cookie); once the request
+has been sent on the network, any passive attacker who can see the traffic can
+acquire this credential and use it.</t>
+      <t indent="0" pn="section-1-4">If the server performs a redirect in this situation, it does not mitigate
+exposure of the credential. Further, because the request will ultimately succeed
+if the client follows the redirect, an application developer or user who
+accidentally configures an unencrypted API endpoint will not necessarily notice
+the misconfiguration.</t>
+      <t indent="0" pn="section-1-5">This document describes actions that API servers and clients should take in order to
+safeguard credentials. These recommendations are not directed at resources where
+no authentication is used. However, <xref target="RFC7258" format="default" sectionFormat="of" derivedContent="PERPASS"/> establishes broader
+reasons to use HTTPS regardless of whether credentials are transmitted.</t>
+      <t indent="0" pn="section-1-6">For decades, the established guidance has been to not send credentials in the clear.
+Nonetheless, a short check in May 2024 (see <xref target="BLOG" format="default" sectionFormat="of" derivedContent="BLOG"/>) found over two dozen
+websites that were vulnerable to the issue described in this document.</t>
+      <section anchor="requirements-language" numbered="true" removeInRFC="false" toc="include" pn="section-1.1">
+        <name slugifiedName="name-requirements-language">Requirements Language</name>
+        <t indent="0" pn="section-1.1-1">The key words "<bcp14>MUST</bcp14>", "<bcp14>MUST NOT</bcp14>", "<bcp14>REQUIRED</bcp14>", "<bcp14>SHALL</bcp14>", "<bcp14>SHALL NOT</bcp14>", "<bcp14>SHOULD</bcp14>", "<bcp14>SHOULD NOT</bcp14>", "<bcp14>RECOMMENDED</bcp14>", "<bcp14>NOT RECOMMENDED</bcp14>",
+"<bcp14>MAY</bcp14>", and "<bcp14>OPTIONAL</bcp14>" in this document are to be interpreted as
+described in BCP 14 <xref target="RFC2119" format="default" sectionFormat="of" derivedContent="RFC2119"/> <xref target="RFC8174" format="default" sectionFormat="of" derivedContent="RFC8174"/> when, and only when, they
+appear in all capitals, as shown here.</t>
+      </section>
+    </section>
+    <section anchor="server-recommendations" numbered="true" removeInRFC="false" toc="include" pn="section-2">
+      <name slugifiedName="name-server-recommendations">Server Recommendations</name>
+      <section anchor="pre-connection-redirects" numbered="true" removeInRFC="false" toc="include" pn="section-2.1">
+        <name slugifiedName="name-pre-connection-redirects">Pre-Connection Redirects</name>
+        <t indent="0" pn="section-2.1-1">Various mechanisms are available to inform clients that unencrypted requests to a server
+are never appropriate,
+including:</t>
+        <ul spacing="normal" bare="false" empty="false" indent="3" pn="section-2.1-2">
+          <li pn="section-2.1-2.1">
+            <t indent="0" pn="section-2.1-2.1.1">HTTP Strict Transport Security (HSTS) <xref target="RFC6797" format="default" sectionFormat="of" derivedContent="RFC6797"/> informs clients who make a
+successful connection over HTTPS that secure connections will be a requirement in
+the future.</t>
+          </li>
+          <li pn="section-2.1-2.2">
+            <t indent="0" pn="section-2.1-2.2.1">HTTPS DNS records <xref target="RFC9460" format="default" sectionFormat="of" derivedContent="RFC9460"/> inform clients at connection time to use only
+secure connections to the indicated server.</t>
+          </li>
+        </ul>
+        <t indent="0" pn="section-2.1-3">Neither mechanism is foolproof. An attacker with control of the network or the
+DNS server could block resolution of HTTPS records for a client connecting to a
+new server, while HSTS requires a successful prior connection to the server and
+relies on the client to implement persistent storage of the HSTS directive.</t>
+        <t indent="0" pn="section-2.1-4">Used together, however, both approaches make clients less likely to send any
+requests over an insecure channel.
+HTTP API servers with authenticated endpoints <bcp14>SHOULD</bcp14>
+employ both mechanisms.</t>
+      </section>
+      <section anchor="connection-blocking" numbered="true" removeInRFC="false" toc="include" pn="section-2.2">
+        <name slugifiedName="name-connection-blocking">Connection Blocking</name>
+        <t indent="0" pn="section-2.2-1">If an API request succeeds despite having an unencrypted endpoint configured,
+the developer or user is less likely to notice the misconfiguration. Where
+possible, it is advantageous for such a misconfiguration to fail immediately so
+that the error can be noticed and corrected.</t>
+        <t indent="0" pn="section-2.2-2">HTTP API servers <bcp14>MAY</bcp14> induce such an early failure by not accepting unencrypted
+connections, e.g., on port 80. This makes it impossible for a client to send a
+credential over an insecure channel to the authentic server, as no such channel
+can be opened.
+HTTP API servers <bcp14>MAY</bcp14> alternatively restrict connections on port 80 to
+network sources that are more trusted, such as a VPN or virtual network
+interface.</t>
+        <t indent="0" pn="section-2.2-3">However, this mitigation is limited against active network attackers, who can
+impersonate the HTTP API server and accept the client's insecure
+connection attempt.</t>
+      </section>
+      <section anchor="credential-restriction" numbered="true" removeInRFC="false" toc="include" pn="section-2.3">
+        <name slugifiedName="name-credential-restriction">Credential Restriction</name>
+        <t indent="0" pn="section-2.3-1">Whenever possible, credentials should include an indicator to clients that the
+credential is restricted to secure contexts. For example, Cookie-based
+authentication <bcp14>SHOULD</bcp14> include the Secure attribute described in <xref section="4.1.2.5" sectionFormat="of" target="RFC6265" format="default" derivedLink="https://rfc-editor.org/rfc/rfc6265#section-4.1.2.5" derivedContent="RFC6265"/>. Bearer tokens <bcp14>MAY</bcp14> use the format described in <xref target="RFC8959" format="default" sectionFormat="of" derivedContent="RFC8959"/>
+to indicate the expected usage to the client.</t>
+      </section>
+      <section anchor="disclosure-response" numbered="true" removeInRFC="false" toc="include" pn="section-2.4">
+        <name slugifiedName="name-disclosure-response">Disclosure Response</name>
+        <t indent="0" pn="section-2.4-1">Some deployments might not find it feasible to completely block unencrypted
+connections, whether because the hostname is shared with unauthenticated
+endpoints or for infrastructure reasons. Therefore, HTTP API servers need
+a response for
+when a credential has been received over an insecure channel.</t>
+        <t indent="0" pn="section-2.4-2">HTTP status code 403 (Forbidden) indicates that "the server understood the
+request but refuses to fulfill it" <xref target="RFC9110" format="default" sectionFormat="of" derivedContent="RFC9110"/>. While this is generally
+understood to mean that "the server considers [the credentials] insufficient to
+grant access", <xref target="RFC9110" format="default" sectionFormat="of" derivedContent="RFC9110"/> also states that "a request might be forbidden for reasons
+unrelated to the credentials". HTTP API servers <bcp14>SHOULD</bcp14> return status
+code 403 to all
+requests received over an insecure channel if they include any kind of
+credential, regardless of their validity.</t>
+        <t indent="0" pn="section-2.4-3">Because a difference in behavior would enable attackers to guess and check
+possible credentials, an HTTP API server <bcp14>MUST</bcp14> return the same client
+response
+regardless of whether a credential presented over an insecure connection is valid or invalid.
+Differences in behavior <bcp14>MUST</bcp14> only be visible on subsequent use of the credential
+over a secure channel.</t>
+        <section anchor="credential-revocation" numbered="true" removeInRFC="false" toc="include" pn="section-2.4.1">
+          <name slugifiedName="name-credential-revocation">Credential Revocation</name>
+          <t indent="0" pn="section-2.4.1-1">When a request is received over an unencrypted channel, the presented credential
+is potentially compromised. HTTP API servers <bcp14>SHOULD</bcp14> revoke such
+credentials immediately.
+When the credential is next used over a secure channel, the server <bcp14>MAY</bcp14> return an
+error that indicates why the credential was revoked.</t>
+          <t indent="0" pn="section-2.4.1-2">Credentials in a request can take on different forms. API keys and tokens are simple
+modes for authentication, but they can be abused by attackers to forge requests and hence
+should be revoked if compromised. Requests can also be authenticated using derived values,
+where they only include digital signatures or message authentication codes (MACs)
+derived from credentials but not the credentials themselves. Since an attacker cannot
+abuse the derived values to forge requests, the server <bcp14>MAY</bcp14> choose not to revoke the
+credentials in this case.</t>
+        </section>
+      </section>
+    </section>
+    <section anchor="client-recommendations" numbered="true" removeInRFC="false" toc="include" pn="section-3">
+      <name slugifiedName="name-client-recommendations">Client Recommendations</name>
+      <t indent="0" pn="section-3-1">The following recommendations increase the success rate of the server
+recommendations above.</t>
+      <section anchor="implement-relevant-protocols" numbered="true" removeInRFC="false" toc="include" pn="section-3.1">
+        <name slugifiedName="name-implement-relevant-protocol">Implement Relevant Protocols</name>
+        <t indent="0" pn="section-3.1-1">Clients <bcp14>SHOULD</bcp14> support and query for HTTPS records <xref target="RFC9460" format="default" sectionFormat="of" derivedContent="RFC9460"/> when
+establishing a connection. This gives HTTP API servers an opportunity
+to provide more
+complete information about capabilities, some of which are security-relevant.</t>
+        <t indent="0" pn="section-3.1-2">Clients <bcp14>SHOULD</bcp14> respect HSTS header fields <xref target="RFC6797" format="default" sectionFormat="of" derivedContent="RFC6797"/> received
+from a server. This includes implementing persistent storage of HSTS indications
+received from the server.</t>
+        <t indent="0" pn="section-3.1-3">Clients that do not follow one or both of these recommendations might not
+understand the requirements of the server and could have their traffic denied
+upon receipt, perhaps after having exposed authentication material in
+cleartext on the Internet.</t>
+      </section>
+      <section anchor="respect-credential-restrictions" numbered="true" removeInRFC="false" toc="include" pn="section-3.2">
+        <name slugifiedName="name-respect-credential-restrict">Respect Credential Restrictions</name>
+        <t indent="0" pn="section-3.2-1"><xref target="RFC6265" format="default" sectionFormat="of" derivedContent="RFC6265"/> prohibits sending a Cookie with the Secure attribute over an
+insecure channel.</t>
+        <t indent="0" pn="section-3.2-2">Clients <bcp14>MUST NOT</bcp14> send any header field that contains a secret token over an
+insecure channel. Such header fields include Authorization and
+Proxy-Authorization, which are described in Sections <xref target="RFC9110" section="11.6.2" sectionFormat="bare" format="default" derivedLink="https://rfc-editor.org/rfc/rfc9110#section-11.6.2" derivedContent="RFC9110"/> and <xref target="RFC9110" section="11.7.2" sectionFormat="bare" format="default" derivedLink="https://rfc-editor.org/rfc/rfc9110#section-11.7.2" derivedContent="RFC9110"/> of <xref target="RFC9110" format="default" sectionFormat="of" derivedContent="RFC9110"/>, respectively.</t>
+      </section>
+      <section anchor="disallow-insecure-by-default" numbered="true" removeInRFC="false" toc="include" pn="section-3.3">
+        <name slugifiedName="name-disallow-insecure-by-defaul">Disallow Insecure by Default</name>
+        <t indent="0" pn="section-3.3-1">When authentication is used, clients <bcp14>SHOULD</bcp14> require an explicit
+indication (distinct from the provided URI) from the user or caller 
+stating that an insecure context is expected.
+Depending on the interface, this indication might be a UI preference or
+an API flag.</t>
+        <t indent="0" pn="section-3.3-2">Absent such an indication, clients of HTTP APIs <bcp14>MUST</bcp14> implement and use HTTPS
+exclusively.</t>
+      </section>
+    </section>
+    <section anchor="security-considerations" numbered="true" removeInRFC="false" toc="include" pn="section-4">
+      <name slugifiedName="name-security-considerations">Security Considerations</name>
+      <t indent="0" pn="section-4-1">This document describes how to mitigate the exposure of
+client credentials to the network through plaintext HTTP requests.</t>
+      <t indent="0" pn="section-4-2">The behavior recommended in <xref target="credential-revocation" format="default" sectionFormat="of" derivedContent="Section 2.4.1"/> creates the potential for
+a denial-of-service attack in which an attacker guesses many possible credentials
+over an unencrypted connection in hopes of discovering and revoking a valid one.</t>
+      <t indent="0" pn="section-4-3">HTTP API servers implementing this mitigation <bcp14>MUST</bcp14> also guard against such attacks, for example,
+by limiting the number of requests before closing the connection and
+rate-limiting the establishment of insecure connections.</t>
+      <t indent="0" pn="section-4-4">This type of behavior can also occur when a legitimate client misbehaves and routinely sends
+credentials over HTTP.  HTTP API servers may wish to consider alternatives
+such as a notification or grace period before revocation.</t>
+    </section>
+    <section anchor="iana-considerations" numbered="true" removeInRFC="false" toc="include" pn="section-5">
+      <name slugifiedName="name-iana-considerations">IANA Considerations</name>
+      <t indent="0" pn="section-5-1">This document has no IANA actions.</t>
+    </section>
+  </middle>
+  <back>
+    <displayreference target="RFC7258" to="PERPASS"/>
+    <references anchor="sec-combined-references" pn="section-6">
+      <name slugifiedName="name-references">References</name>
+      <references anchor="sec-normative-references" pn="section-6.1">
+        <name slugifiedName="name-normative-references">Normative References</name>
+        <reference anchor="RFC7258" target="https://www.rfc-editor.org/info/rfc7258" quoteTitle="true" derivedAnchor="PERPASS">
+          <front>
+            <title>Pervasive Monitoring Is an Attack</title>
+            <author fullname="S. Farrell" initials="S." surname="Farrell"/>
+            <author fullname="H. Tschofenig" initials="H." surname="Tschofenig"/>
+            <date month="May" year="2014"/>
+            <abstract>
+              <t indent="0">Pervasive monitoring is a technical attack that should be mitigated in the design of IETF protocols, where possible.</t>
+            </abstract>
+          </front>
+          <seriesInfo name="BCP" value="188"/>
+          <seriesInfo name="RFC" value="7258"/>
+          <seriesInfo name="DOI" value="10.17487/RFC7258"/>
+        </reference>
+        <reference anchor="RFC2119" target="https://www.rfc-editor.org/info/rfc2119" quoteTitle="true" derivedAnchor="RFC2119">
+          <front>
+            <title>Key words for use in RFCs to Indicate Requirement Levels</title>
+            <author fullname="S. Bradner" initials="S." surname="Bradner"/>
+            <date month="March" year="1997"/>
+            <abstract>
+              <t indent="0">In many standards track documents several words are used to signify the requirements in the specification. These words are often capitalized. This document defines these words as they should be interpreted in IETF documents. This document specifies an Internet Best Current Practices for the Internet Community, and requests discussion and suggestions for improvements.</t>
+            </abstract>
+          </front>
+          <seriesInfo name="BCP" value="14"/>
+          <seriesInfo name="RFC" value="2119"/>
+          <seriesInfo name="DOI" value="10.17487/RFC2119"/>
+        </reference>
+        <reference anchor="RFC6265" target="https://www.rfc-editor.org/info/rfc6265" quoteTitle="true" derivedAnchor="RFC6265">
+          <front>
+            <title>HTTP State Management Mechanism</title>
+            <author fullname="A. Barth" initials="A." surname="Barth"/>
+            <date month="April" year="2011"/>
+            <abstract>
+              <t indent="0">This document defines the HTTP Cookie and Set-Cookie header fields. These header fields can be used by HTTP servers to store state (called cookies) at HTTP user agents, letting the servers maintain a stateful session over the mostly stateless HTTP protocol. Although cookies have many historical infelicities that degrade their security and privacy, the Cookie and Set-Cookie header fields are widely used on the Internet. This document obsoletes RFC 2965. [STANDARDS-TRACK]</t>
+            </abstract>
+          </front>
+          <seriesInfo name="RFC" value="6265"/>
+          <seriesInfo name="DOI" value="10.17487/RFC6265"/>
+        </reference>
+        <reference anchor="RFC6797" target="https://www.rfc-editor.org/info/rfc6797" quoteTitle="true" derivedAnchor="RFC6797">
+          <front>
+            <title>HTTP Strict Transport Security (HSTS)</title>
+            <author fullname="J. Hodges" initials="J." surname="Hodges"/>
+            <author fullname="C. Jackson" initials="C." surname="Jackson"/>
+            <author fullname="A. Barth" initials="A." surname="Barth"/>
+            <date month="November" year="2012"/>
+            <abstract>
+              <t indent="0">This specification defines a mechanism enabling web sites to declare themselves accessible only via secure connections and/or for users to be able to direct their user agent(s) to interact with given sites only over secure connections. This overall policy is referred to as HTTP Strict Transport Security (HSTS). The policy is declared by web sites via the Strict-Transport-Security HTTP response header field and/or by other means, such as user agent configuration, for example. [STANDARDS-TRACK]</t>
+            </abstract>
+          </front>
+          <seriesInfo name="RFC" value="6797"/>
+          <seriesInfo name="DOI" value="10.17487/RFC6797"/>
+        </reference>
+        <reference anchor="RFC8174" target="https://www.rfc-editor.org/info/rfc8174" quoteTitle="true" derivedAnchor="RFC8174">
+          <front>
+            <title>Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words</title>
+            <author fullname="B. Leiba" initials="B." surname="Leiba"/>
+            <date month="May" year="2017"/>
+            <abstract>
+              <t indent="0">RFC 2119 specifies common key words that may be used in protocol specifications. This document aims to reduce the ambiguity by clarifying that only UPPERCASE usage of the key words have the defined special meanings.</t>
+            </abstract>
+          </front>
+          <seriesInfo name="BCP" value="14"/>
+          <seriesInfo name="RFC" value="8174"/>
+          <seriesInfo name="DOI" value="10.17487/RFC8174"/>
+        </reference>
+        <reference anchor="RFC9110" target="https://www.rfc-editor.org/info/rfc9110" quoteTitle="true" derivedAnchor="RFC9110">
+          <front>
+            <title>HTTP Semantics</title>
+            <author fullname="R. Fielding" initials="R." role="editor" surname="Fielding"/>
+            <author fullname="M. Nottingham" initials="M." role="editor" surname="Nottingham"/>
+            <author fullname="J. Reschke" initials="J." role="editor" surname="Reschke"/>
+            <date month="June" year="2022"/>
+            <abstract>
+              <t indent="0">The Hypertext Transfer Protocol (HTTP) is a stateless application-level protocol for distributed, collaborative, hypertext information systems. This document describes the overall architecture of HTTP, establishes common terminology, and defines aspects of the protocol that are shared by all versions. In this definition are core protocol elements, extensibility mechanisms, and the "http" and "https" Uniform Resource Identifier (URI) schemes.</t>
+              <t indent="0">This document updates RFC 3864 and obsoletes RFCs 2818, 7231, 7232, 7233, 7235, 7538, 7615, 7694, and portions of 7230.</t>
+            </abstract>
+          </front>
+          <seriesInfo name="STD" value="97"/>
+          <seriesInfo name="RFC" value="9110"/>
+          <seriesInfo name="DOI" value="10.17487/RFC9110"/>
+        </reference>
+        <reference anchor="RFC9460" target="https://www.rfc-editor.org/info/rfc9460" quoteTitle="true" derivedAnchor="RFC9460">
+          <front>
+            <title>Service Binding and Parameter Specification via the DNS (SVCB and HTTPS Resource Records)</title>
+            <author fullname="B. Schwartz" initials="B." surname="Schwartz"/>
+            <author fullname="M. Bishop" initials="M." surname="Bishop"/>
+            <author fullname="E. Nygren" initials="E." surname="Nygren"/>
+            <date month="November" year="2023"/>
+            <abstract>
+              <t indent="0">This document specifies the "SVCB" ("Service Binding") and "HTTPS" DNS resource record (RR) types to facilitate the lookup of information needed to make connections to network services, such as for HTTP origins. SVCB records allow a service to be provided from multiple alternative endpoints, each with associated parameters (such as transport protocol configuration), and are extensible to support future uses (such as keys for encrypting the TLS ClientHello). They also enable aliasing of apex domains, which is not possible with CNAME. The HTTPS RR is a variation of SVCB for use with HTTP (see RFC 9110, "HTTP Semantics"). By providing more information to the client before it attempts to establish a connection, these records offer potential benefits to both performance and privacy.</t>
+            </abstract>
+          </front>
+          <seriesInfo name="RFC" value="9460"/>
+          <seriesInfo name="DOI" value="10.17487/RFC9460"/>
+        </reference>
+      </references>
+      <references anchor="sec-informative-references" pn="section-6.2">
+        <name slugifiedName="name-informative-references">Informative References</name>
+        <reference anchor="BLOG" target="https://jviide.iki.fi/http-redirects" quoteTitle="true" derivedAnchor="BLOG">
+          <front>
+            <title>Your API Shouldn't Redirect HTTP to HTTPS</title>
+            <author initials="J." surname="Viide">
+              <organization showOnFrontPage="true"/>
+            </author>
+            <date year="2024" month="May"/>
+          </front>
+        </reference>
+        <reference anchor="RFC8959" target="https://www.rfc-editor.org/info/rfc8959" quoteTitle="true" derivedAnchor="RFC8959">
+          <front>
+            <title>The "secret-token" URI Scheme</title>
+            <author fullname="M. Nottingham" initials="M." surname="Nottingham"/>
+            <date month="January" year="2021"/>
+            <abstract>
+              <t indent="0">This document registers the "secret-token" URI scheme to aid in the identification of authentication tokens.</t>
+            </abstract>
+          </front>
+          <seriesInfo name="RFC" value="8959"/>
+          <seriesInfo name="DOI" value="10.17487/RFC8959"/>
+        </reference>
+      </references>
+    </references>
+    <section numbered="false" anchor="acknowledgments" removeInRFC="false" toc="include" pn="section-appendix.a">
+      <name slugifiedName="name-acknowledgments">Acknowledgments</name>
+      <t indent="0" pn="section-appendix.a-1">We are grateful to <contact fullname="Joachim Viide"/> for the blog post <xref target="BLOG" format="default" sectionFormat="of" derivedContent="BLOG"/> that brought up the issue discussed in this document.</t>
+    </section>
+    <section anchor="authors-addresses" numbered="false" removeInRFC="false" toc="include" pn="section-appendix.b">
+      <name slugifiedName="name-authors-addresses">Authors' Addresses</name>
+      <author fullname="Rich Salz" initials="R." surname="Salz">
+        <organization showOnFrontPage="true">Akamai Technologies</organization>
+        <address>
+          <email>rsalz@akamai.com</email>
+        </address>
+      </author>
+      <author fullname="Mike Bishop" initials="M." surname="Bishop">
+        <organization showOnFrontPage="true">Akamai Technologies</organization>
+        <address>
+          <email>mbishop@evequefou.be</email>
+        </address>
+      </author>
+      <author fullname="Marius Kleidl" initials="M." surname="Kleidl">
+        <organization showOnFrontPage="true">Transloadit</organization>
+        <address>
+          <email>ietf@mariuskleidl.net</email>
+        </address>
+      </author>
+    </section>
+  </back>
+</rfc>

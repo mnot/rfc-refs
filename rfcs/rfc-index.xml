@@ -1509,6 +1509,9 @@
   </bcp-entry>
   <bcp-entry>
     <doc-id>BCP249</doc-id>
+    <is-also>
+      <doc-id>RFC10095</doc-id>
+    </is-also>
   </bcp-entry>
   <bcp-entry>
     <doc-id>BCP250</doc-id>
@@ -367514,6 +367517,49 @@ implementations to interoperate with each other.</p>
     <area>int</area>
     <wg_acronym>6man</wg_acronym>
     <doi>10.17487/RFC10094</doi>
+  </rfc-entry>
+  <rfc-entry>
+    <doc-id>RFC10095</doc-id>
+    <title>Protecting Credentials with HTTP APIs</title>
+    <author>
+      <name>R. Salz</name>
+    </author>
+    <author>
+      <name>M. Bishop</name>
+    </author>
+    <author>
+      <name>M. Kleidl</name>
+    </author>
+    <date>
+      <month>December</month>
+      <year>2026</year>
+    </date>
+    <format>
+      <file-format>HTML</file-format>
+      <file-format>TXT</file-format>
+      <file-format>PDF</file-format>
+      <file-format>XML</file-format>
+    </format>
+    <page-count>7</page-count>
+    <keywords>
+      <kw>password</kw>
+      <kw>credentials</kw>
+      <kw>api-key</kw>
+      <kw>cleartext</kw>
+    </keywords>
+    <abstract>
+      <p>Redirecting HTTP requests to HTTPS is a common pattern for human-facing web resources. When this is done for authenticated HTTP API traffic, client credentials are exposed to the network. This document discusses the pitfalls of the redirect approach and makes deployment recommendations for authenticated HTTP APIs. It does not specify a protocol.</p>
+    </abstract>
+    <draft>draft-ietf-httpapi-privacy-06</draft>
+    <is-also>
+      <doc-id>BCP249</doc-id>
+    </is-also>
+    <current-status>BEST CURRENT PRACTICE</current-status>
+    <publication-status>BEST CURRENT PRACTICE</publication-status>
+    <stream>IETF</stream>
+    <area>wit</area>
+    <wg_acronym>httpapi</wg_acronym>
+    <doi>10.17487/RFC10095</doi>
   </rfc-entry>
   <rfc-entry>
     <doc-id>RFC10096</doc-id>

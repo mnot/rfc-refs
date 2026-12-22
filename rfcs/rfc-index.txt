@@ -5,7 +5,7 @@
                              RFC INDEX
                            -------------
 
-(CREATED ON: 12/17/2026.)
+(CREATED ON: 12/21/2026.)
 
 This file contains citations for all RFCs in numeric order.
 
@@ -43042,6 +43042,10 @@ See the RFC Editor Web page http://www.rfc-editor.org
       (SID) List Processing. A. Farrel, S. Krishnan. November 2026.
       (Format: HTML, TXT, PDF, XML) (Updates RFC8754) (Status: PROPOSED
       STANDARD) (DOI: 10.17487/RFC10094)
+
+10095 Protecting Credentials with HTTP APIs. R. Salz, M. Bishop, M.
+      Kleidl. December 2026. (Format: HTML, TXT, PDF, XML) (Also BCP249)
+      (Status: BEST CURRENT PRACTICE) (DOI: 10.17487/RFC10095)
 
 10096 A YANG Data Model for the Virtual Router Redundancy Protocol
       (VRRP). A. Lindem, Ed., X. Liu, A. Kyparlis, R. Parikh, M. Zhang.
