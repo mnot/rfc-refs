@@ -231429,7 +231429,7 @@ implement, it is optional to invoke.  [STANDARDS-TRACK]</p>
       <title>Editor</title>
     </author>
     <author>
-      <name>W. Hendrickx</name>
+      <name>W. Henderickx</name>
     </author>
     <author>
       <name>R. Qiu</name>
@@ -231447,7 +231447,22 @@ implement, it is optional to invoke.  [STANDARDS-TRACK]</p>
       <kw>mvpn</kw>
     </keywords>
     <abstract>
-      <p>In Multicast Virtual Private Networks (MVPNs), customer multicast flows are carried in "tunnels" through a service provider's network.  The base specifications for MVPN define BGP multicast VPN "auto-discovery routes" and specify how to use an auto-discovery route to advertise the fact that an individual customer multicast flow is being carried in a particular tunnel.  However, those specifications do not provide a way to specify, in a single such route, that multiple customer flows are being carried in a single tunnel.  Those specifications also do not provide a way to advertise that a particular tunnel is to be used by default to carry all customer flows, except in the case where that tunnel is joined by all the provider edge routers of the MVPN.  This document eliminates these restrictions by specifying the use of "wildcard" elements in the customer flow identifiers.  With wildcard elements, a single auto-discovery route can refer to multiple customer flows or even to all customer flows. [STANDARDS-TRACK]</p>
+      <p>In Multicast Virtual Private Networks (MVPNs), customer multicast&#13;
+flows are carried in "tunnels" through a service provider's network.&#13;
+The base specifications for MVPN define BGP multicast VPN&#13;
+"auto-discovery routes" and specify how to use an auto-discovery&#13;
+route to advertise the fact that an individual customer multicast&#13;
+flow is being carried in a particular tunnel.  However, those&#13;
+specifications do not provide a way to specify, in a single such&#13;
+route, that multiple customer flows are being carried in a single&#13;
+tunnel.  Those specifications also do not provide a way to advertise&#13;
+that a particular tunnel is to be used by default to carry all&#13;
+customer flows, except in the case where that tunnel is joined by all&#13;
+the provider edge routers of the MVPN.  This document eliminates&#13;
+these restrictions by specifying the use of "wildcard" elements in&#13;
+the customer flow identifiers.  With wildcard elements, a single&#13;
+auto-discovery route can refer to multiple customer flows or even to&#13;
+all customer flows.  [STANDARDS-TRACK]</p>
     </abstract>
     <draft>draft-ietf-l3vpn-mvpn-wildcards-02</draft>
     <updates>
@@ -367797,6 +367812,47 @@ implementations to interoperate with each other.</p>
     <area>ops</area>
     <wg_acronym>sidrops</wg_acronym>
     <doi>10.17487/RFC10102</doi>
+  </rfc-entry>
+  <rfc-entry>
+    <doc-id>RFC10103</doc-id>
+    <title>Supply Chain Integrity, Transparency, and Trust (SCITT) Reference APIs</title>
+    <author>
+      <name>H. Birkholz</name>
+    </author>
+    <author>
+      <name>J. Geater</name>
+    </author>
+    <author>
+      <name>A. Delignat-Lavaud</name>
+    </author>
+    <date>
+      <month>December</month>
+      <year>2026</year>
+    </date>
+    <format>
+      <file-format>HTML</file-format>
+      <file-format>TXT</file-format>
+      <file-format>PDF</file-format>
+      <file-format>XML</file-format>
+    </format>
+    <page-count>22</page-count>
+    <keywords>
+      <kw>SCRAPI</kw>
+      <kw>REST</kw>
+      <kw>HTTP</kw>
+      <kw>COSE</kw>
+      <kw>CBOR</kw>
+    </keywords>
+    <abstract>
+      <p>This document specifies a Representational State Transfer (REST) API with the HTTP resources, request and response messages, and error handling needed for an interoperable implementation of a Transparency Service, as defined by the Supply Chain Integrity, Transparency, and Trust (SCITT) Architecture in RFC 9943.</p>
+    </abstract>
+    <draft>draft-ietf-scitt-scrapi-11</draft>
+    <current-status>PROPOSED STANDARD</current-status>
+    <publication-status>PROPOSED STANDARD</publication-status>
+    <stream>IETF</stream>
+    <area>sec</area>
+    <wg_acronym>scitt</wg_acronym>
+    <doi>10.17487/RFC10103</doi>
   </rfc-entry>
   <rfc-entry>
     <doc-id>RFC10107</doc-id>

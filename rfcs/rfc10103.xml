@@ -1,0 +1,1260 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rfc xmlns:xi="http://www.w3.org/2001/XInclude" version="3" ipr="trust200902" docName="draft-ietf-scitt-scrapi-11" number="10103" updates="" obsoletes="" category="std" consensus="true" submissionType="IETF" tocInclude="true" sortRefs="true" symRefs="true" xml:lang="en" prepTime="2026-12-23T23:00:31" indexInclude="true" scripts="Common,Latin" tocDepth="3">
+  <link href="https://datatracker.ietf.org/doc/draft-ietf-scitt-scrapi-11" rel="prev"/>
+  <link href="https://dx.doi.org/10.17487/rfc10103" rel="alternate"/>
+  <link href="urn:issn:2070-1721" rel="alternate"/>
+  <front>
+    <title abbrev="SCRAPI">Supply Chain Integrity, Transparency, and Trust (SCITT) Reference APIs</title>
+    <seriesInfo name="RFC" value="10103" stream="IETF"/>
+    <author initials="H." surname="Birkholz" fullname="Henk Birkholz">
+      <organization abbrev="Fraunhofer SIT" showOnFrontPage="true">Fraunhofer SIT</organization>
+      <address>
+        <postal>
+          <street>Rheinstrasse 75</street>
+          <city>Darmstadt</city>
+          <code>64295</code>
+          <country>Germany</country>
+        </postal>
+        <email>henk.birkholz@ietf.contact</email>
+      </address>
+    </author>
+    <author initials="J." surname="Geater" fullname="Jon Geater">
+      <organization showOnFrontPage="true">Bowball Technologies Ltd</organization>
+      <address>
+        <postal>
+          <country>United Kingdom</country>
+        </postal>
+        <email>jonathan@bowball-tech.com</email>
+      </address>
+    </author>
+    <author initials="A." surname="Delignat-Lavaud" fullname="Antoine Delignat-Lavaud">
+      <organization showOnFrontPage="true">Microsoft Research</organization>
+      <address>
+        <postal>
+          <street>21 Station Road</street>
+          <city>Cambridge</city>
+          <code>CB1 2FB</code>
+          <country>United Kingdom</country>
+        </postal>
+        <email>antdl@microsoft.com</email>
+      </address>
+    </author>
+    <date month="12" year="2026"/>
+    <area>SEC</area>
+    <workgroup>scitt</workgroup>
+    <keyword>SCRAPI</keyword>
+    <keyword>REST</keyword>
+    <keyword>HTTP</keyword>
+    <keyword>COSE</keyword>
+    <keyword>CBOR</keyword>
+    <abstract pn="section-abstract">
+      <t indent="0" pn="section-abstract-1">This document specifies a Representational State Transfer (REST) API with the HTTP resources, request and response messages, and error handling needed for an interoperable implementation of a Transparency Service, as defined by the Supply Chain Integrity, Transparency, and Trust (SCITT) Architecture in RFC 9943.</t>
+    </abstract>
+    <boilerplate>
+      <section anchor="status-of-memo" numbered="false" removeInRFC="false" toc="exclude" pn="section-boilerplate.1">
+        <name slugifiedName="name-status-of-this-memo">Status of This Memo</name>
+        <t indent="0" pn="section-boilerplate.1-1">
+            This is an Internet Standards Track document.
+        </t>
+        <t indent="0" pn="section-boilerplate.1-2">
+            This document is a product of the Internet Engineering Task Force
+            (IETF).  It represents the consensus of the IETF community.  It has
+            received public review and has been approved for publication by
+            the Internet Engineering Steering Group (IESG).  Further
+            information on Internet Standards is available in Section 2 of 
+            RFC 7841.
+        </t>
+        <t indent="0" pn="section-boilerplate.1-3">
+            Information about the current status of this document, any
+            errata, and how to provide feedback on it may be obtained at
+            <eref target="https://www.rfc-editor.org/info/rfc10103" brackets="none"/>.
+        </t>
+      </section>
+      <section anchor="copyright" numbered="false" removeInRFC="false" toc="exclude" pn="section-boilerplate.2">
+        <name slugifiedName="name-copyright-notice">Copyright Notice</name>
+        <t indent="0" pn="section-boilerplate.2-1">
+            Copyright (c) 2026 IETF Trust and the persons identified as the
+            document authors. All rights reserved.
+        </t>
+        <t indent="0" pn="section-boilerplate.2-2">
+            This document is subject to BCP 78 and the IETF Trust's Legal
+            Provisions Relating to IETF Documents
+            (<eref target="https://trustee.ietf.org/license-info" brackets="none"/>) in effect on the date of
+            publication of this document. Please review these documents
+            carefully, as they describe your rights and restrictions with
+            respect to this document. Code Components extracted from this
+            document must include Revised BSD License text as described in
+            Section 4.e of the Trust Legal Provisions and are provided without
+            warranty as described in the Revised BSD License.
+        </t>
+      </section>
+    </boilerplate>
+    <toc>
+      <section anchor="toc" numbered="false" removeInRFC="false" toc="exclude" pn="section-toc.1">
+        <name slugifiedName="name-table-of-contents">Table of Contents</name>
+        <ul bare="true" empty="true" indent="2" spacing="compact" pn="section-toc.1-1">
+          <li pn="section-toc.1-1.1">
+            <t indent="0" keepWithNext="true" pn="section-toc.1-1.1.1"><xref derivedContent="1" format="counter" sectionFormat="of" target="section-1"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-introduction">Introduction</xref></t>
+            <ul bare="true" empty="true" indent="2" spacing="compact" pn="section-toc.1-1.1.2">
+              <li pn="section-toc.1-1.1.2.1">
+                <t indent="0" keepWithNext="true" pn="section-toc.1-1.1.2.1.1"><xref derivedContent="1.1" format="counter" sectionFormat="of" target="section-1.1"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-scope-and-relation-to-the-s">Scope and Relation to the SCITT Architecture</xref></t>
+              </li>
+              <li pn="section-toc.1-1.1.2.2">
+                <t indent="0" keepWithNext="true" pn="section-toc.1-1.1.2.2.1"><xref derivedContent="1.2" format="counter" sectionFormat="of" target="section-1.2"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-terminology">Terminology</xref></t>
+              </li>
+            </ul>
+          </li>
+          <li pn="section-toc.1-1.2">
+            <t indent="0" pn="section-toc.1-1.2.1"><xref derivedContent="2" format="counter" sectionFormat="of" target="section-2"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-resources">Resources</xref></t>
+            <ul bare="true" empty="true" indent="2" spacing="compact" pn="section-toc.1-1.2.2">
+              <li pn="section-toc.1-1.2.2.1">
+                <t indent="0" pn="section-toc.1-1.2.2.1.1"><xref derivedContent="2.1" format="counter" sectionFormat="of" target="section-2.1"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-transparency-service-keys">Transparency Service Keys</xref></t>
+              </li>
+              <li pn="section-toc.1-1.2.2.2">
+                <t indent="0" pn="section-toc.1-1.2.2.2.1"><xref derivedContent="2.2" format="counter" sectionFormat="of" target="section-2.2"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-individual-transparency-ser">Individual Transparency Service Key</xref></t>
+              </li>
+              <li pn="section-toc.1-1.2.2.3">
+                <t indent="0" pn="section-toc.1-1.2.2.3.1"><xref derivedContent="2.3" format="counter" sectionFormat="of" target="section-2.3"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-register-signed-statement">Register Signed Statement</xref></t>
+                <ul bare="true" empty="true" indent="2" spacing="compact" pn="section-toc.1-1.2.2.3.2">
+                  <li pn="section-toc.1-1.2.2.3.2.1">
+                    <t indent="0" pn="section-toc.1-1.2.2.3.2.1.1"><xref derivedContent="2.3.1" format="counter" sectionFormat="of" target="section-2.3.1"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-status-201-registration-is-">Status 201 - Registration Is Successful</xref></t>
+                  </li>
+                  <li pn="section-toc.1-1.2.2.3.2.2">
+                    <t indent="0" pn="section-toc.1-1.2.2.3.2.2.1"><xref derivedContent="2.3.2" format="counter" sectionFormat="of" target="section-2.3.2"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-status-202-registration-is-">Status 202 - Registration Is Running</xref></t>
+                  </li>
+                  <li pn="section-toc.1-1.2.2.3.2.3">
+                    <t indent="0" pn="section-toc.1-1.2.2.3.2.3.1"><xref derivedContent="2.3.3" format="counter" sectionFormat="of" target="section-2.3.3"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-status-400-invalid-client-r">Status 400 - Invalid Client Request</xref></t>
+                  </li>
+                </ul>
+              </li>
+              <li pn="section-toc.1-1.2.2.4">
+                <t indent="0" pn="section-toc.1-1.2.2.4.1"><xref derivedContent="2.4" format="counter" sectionFormat="of" target="section-2.4"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-resolve-receipt">Resolve Receipt</xref></t>
+                <ul bare="true" empty="true" indent="2" spacing="compact" pn="section-toc.1-1.2.2.4.2">
+                  <li pn="section-toc.1-1.2.2.4.2.1">
+                    <t indent="0" pn="section-toc.1-1.2.2.4.2.1.1"><xref derivedContent="2.4.1" format="counter" sectionFormat="of" target="section-2.4.1"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-status-200-ok">Status 200 - OK</xref></t>
+                  </li>
+                  <li pn="section-toc.1-1.2.2.4.2.2">
+                    <t indent="0" pn="section-toc.1-1.2.2.4.2.2.1"><xref derivedContent="2.4.2" format="counter" sectionFormat="of" target="section-2.4.2"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-status-204-registration-is-">Status 204 - Registration Is Running</xref></t>
+                  </li>
+                  <li pn="section-toc.1-1.2.2.4.2.3">
+                    <t indent="0" pn="section-toc.1-1.2.2.4.2.3.1"><xref derivedContent="2.4.3" format="counter" sectionFormat="of" target="section-2.4.3"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-status-404-not-found">Status 404 - Not Found</xref></t>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li pn="section-toc.1-1.3">
+            <t indent="0" pn="section-toc.1-1.3.1"><xref derivedContent="3" format="counter" sectionFormat="of" target="section-3"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-privacy-considerations">Privacy Considerations</xref></t>
+          </li>
+          <li pn="section-toc.1-1.4">
+            <t indent="0" pn="section-toc.1-1.4.1"><xref derivedContent="4" format="counter" sectionFormat="of" target="section-4"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-security-considerations">Security Considerations</xref></t>
+            <ul bare="true" empty="true" indent="2" spacing="compact" pn="section-toc.1-1.4.2">
+              <li pn="section-toc.1-1.4.2.1">
+                <t indent="0" pn="section-toc.1-1.4.2.1.1"><xref derivedContent="4.1" format="counter" sectionFormat="of" target="section-4.1"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-general-scope">General Scope</xref></t>
+              </li>
+              <li pn="section-toc.1-1.4.2.2">
+                <t indent="0" pn="section-toc.1-1.4.2.2.1"><xref derivedContent="4.2" format="counter" sectionFormat="of" target="section-4.2"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-applicable-environment">Applicable Environment</xref></t>
+              </li>
+              <li pn="section-toc.1-1.4.2.3">
+                <t indent="0" pn="section-toc.1-1.4.2.3.1"><xref derivedContent="4.3" format="counter" sectionFormat="of" target="section-4.3"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-authentication">Authentication</xref></t>
+              </li>
+              <li pn="section-toc.1-1.4.2.4">
+                <t indent="0" pn="section-toc.1-1.4.2.4.1"><xref derivedContent="4.4" format="counter" sectionFormat="of" target="section-4.4"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-threat-model">Threat Model</xref></t>
+                <ul bare="true" empty="true" indent="2" spacing="compact" pn="section-toc.1-1.4.2.4.2">
+                  <li pn="section-toc.1-1.4.2.4.2.1">
+                    <t indent="0" pn="section-toc.1-1.4.2.4.2.1.1"><xref derivedContent="4.4.1" format="counter" sectionFormat="of" target="section-4.4.1"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-in-scope">In Scope</xref></t>
+                  </li>
+                  <li pn="section-toc.1-1.4.2.4.2.2">
+                    <t indent="0" pn="section-toc.1-1.4.2.4.2.2.1"><xref derivedContent="4.4.2" format="counter" sectionFormat="of" target="section-4.4.2"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-out-of-scope">Out of Scope</xref></t>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li pn="section-toc.1-1.5">
+            <t indent="0" pn="section-toc.1-1.5.1"><xref derivedContent="5" format="counter" sectionFormat="of" target="section-5"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-operational-considerations">Operational Considerations</xref></t>
+            <ul bare="true" empty="true" indent="2" spacing="compact" pn="section-toc.1-1.5.2">
+              <li pn="section-toc.1-1.5.2.1">
+                <t indent="0" pn="section-toc.1-1.5.2.1.1"><xref derivedContent="5.1" format="counter" sectionFormat="of" target="section-5.1"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-client-retry-behavior">Client Retry Behavior</xref></t>
+              </li>
+              <li pn="section-toc.1-1.5.2.2">
+                <t indent="0" pn="section-toc.1-1.5.2.2.1"><xref derivedContent="5.2" format="counter" sectionFormat="of" target="section-5.2"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-server-side-retry-configura">Server-Side Retry Configuration</xref></t>
+              </li>
+              <li pn="section-toc.1-1.5.2.3">
+                <t indent="0" pn="section-toc.1-1.5.2.3.1"><xref derivedContent="5.3" format="counter" sectionFormat="of" target="section-5.3"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-rate-limiting">Rate Limiting</xref></t>
+              </li>
+            </ul>
+          </li>
+          <li pn="section-toc.1-1.6">
+            <t indent="0" pn="section-toc.1-1.6.1"><xref derivedContent="6" format="counter" sectionFormat="of" target="section-6"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-iana-considerations">IANA Considerations</xref></t>
+            <ul bare="true" empty="true" indent="2" spacing="compact" pn="section-toc.1-1.6.2">
+              <li pn="section-toc.1-1.6.2.1">
+                <t indent="0" pn="section-toc.1-1.6.2.1.1"><xref derivedContent="6.1" format="counter" sectionFormat="of" target="section-6.1"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-well-known-uri-for-key-disc">Well-Known URI for Key Discovery</xref></t>
+              </li>
+            </ul>
+          </li>
+          <li pn="section-toc.1-1.7">
+            <t indent="0" pn="section-toc.1-1.7.1"><xref derivedContent="7" format="counter" sectionFormat="of" target="section-7"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-references">References</xref></t>
+            <ul bare="true" empty="true" indent="2" spacing="compact" pn="section-toc.1-1.7.2">
+              <li pn="section-toc.1-1.7.2.1">
+                <t indent="0" pn="section-toc.1-1.7.2.1.1"><xref derivedContent="7.1" format="counter" sectionFormat="of" target="section-7.1"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-normative-references">Normative References</xref></t>
+              </li>
+              <li pn="section-toc.1-1.7.2.2">
+                <t indent="0" pn="section-toc.1-1.7.2.2.1"><xref derivedContent="7.2" format="counter" sectionFormat="of" target="section-7.2"/>.  <xref derivedContent="" format="title" sectionFormat="of" target="name-informative-references">Informative References</xref></t>
+              </li>
+            </ul>
+          </li>
+          <li pn="section-toc.1-1.8">
+            <t indent="0" pn="section-toc.1-1.8.1"><xref derivedContent="" format="none" sectionFormat="of" target="section-appendix.a"/><xref derivedContent="" format="title" sectionFormat="of" target="name-contributors">Contributors</xref></t>
+          </li>
+          <li pn="section-toc.1-1.9">
+            <t indent="0" pn="section-toc.1-1.9.1"><xref derivedContent="" format="none" sectionFormat="of" target="section-appendix.b"/><xref derivedContent="" format="title" sectionFormat="of" target="name-authors-addresses">Authors' Addresses</xref></t>
+          </li>
+        </ul>
+      </section>
+    </toc>
+  </front>
+  <middle>
+    <section anchor="sec-introduction" numbered="true" removeInRFC="false" toc="include" pn="section-1">
+      <name slugifiedName="name-introduction">Introduction</name>
+      <t indent="0" pn="section-1-1">The Supply Chain Integrity, Transparency, and Trust (SCITT) Architecture <xref target="RFC9943" format="default" sectionFormat="of" derivedContent="RFC9943"/> defines the core objects, identifiers, and workflows necessary to interact with a Transparency Service:</t>
+      <ul spacing="normal" bare="false" empty="false" indent="3" pn="section-1-2">
+        <li pn="section-1-2.1">
+          <t indent="0" pn="section-1-2.1.1">Signed Statements</t>
+        </li>
+        <li pn="section-1-2.2">
+          <t indent="0" pn="section-1-2.2.1">Receipts</t>
+        </li>
+        <li pn="section-1-2.3">
+          <t indent="0" pn="section-1-2.3.1">Transparent Statements</t>
+        </li>
+        <li pn="section-1-2.4">
+          <t indent="0" pn="section-1-2.4.1">Registration Policies</t>
+        </li>
+      </ul>
+      <t indent="0" pn="section-1-3">SCITT Reference APIs (SCRAPI) define HTTP resources for a Transparency Service using CBOR Object Signing and Encryption (COSE) <xref target="RFC9052" format="default" sectionFormat="of" derivedContent="RFC9052"/>.</t>
+      <section anchor="sec-scope" numbered="true" removeInRFC="false" toc="include" pn="section-1.1">
+        <name slugifiedName="name-scope-and-relation-to-the-s">Scope and Relation to the SCITT Architecture</name>
+        <t indent="0" pn="section-1.1-1">The SCITT Architecture <xref target="RFC9943" format="default" sectionFormat="of" derivedContent="RFC9943"/> specifies the conceptual roles, message structures, and workflows of a Transparency Service, but it does not define a concrete protocol by which clients interact with that service.
+This document specifies one such concrete protocol: an HTTP-based Representational State Transfer (REST) API that realizes those interactions in an interoperable way.</t>
+        <t indent="0" pn="section-1.1-2">In particular, this document defines HTTP resources that satisfy the requirements in the following sections of <xref target="RFC9943" format="default" sectionFormat="of" derivedContent="RFC9943"/>:</t>
+        <ul spacing="normal" bare="false" empty="false" indent="3" pn="section-1.1-3">
+          <li pn="section-1.1-3.1">
+            <t indent="0" pn="section-1.1-3.1.1">Registration of Signed Statements (<xref target="RFC9943" section="6.3" format="default" sectionFormat="of" derivedLink="https://rfc-editor.org/rfc/rfc9943#section-6.3" derivedContent="RFC9943"/>), realized by the Signed Statement registration resources defined in Sections <xref target="sec-register-signed-statement" format="counter" sectionFormat="of" derivedContent="2.3"/> and <xref target="sec-resolve-receipt" format="counter" sectionFormat="of" derivedContent="2.4"/>.</t>
+          </li>
+          <li pn="section-1.1-3.2">
+            <t indent="0" pn="section-1.1-3.2.1">Issuance of Receipts and construction of Transparent Statements (<xref target="RFC9943" section="7" format="default" sectionFormat="of" derivedLink="https://rfc-editor.org/rfc/rfc9943#section-7" derivedContent="RFC9943"/>), realized by the Receipt resolution resource defined in <xref target="sec-resolve-receipt" format="default" sectionFormat="of" derivedContent="Section 2.4"/>.</t>
+          </li>
+          <li pn="section-1.1-3.3">
+            <t indent="0" pn="section-1.1-3.3.1">Discovery of the Transparency Service verification keys used by Relying Parties to validate Receipts (Sections <xref target="RFC9943" sectionFormat="bare" section="7.1" format="default" derivedLink="https://rfc-editor.org/rfc/rfc9943#section-7.1" derivedContent="RFC9943"/> and <xref target="RFC9943" sectionFormat="bare" section="9.4" format="default" derivedLink="https://rfc-editor.org/rfc/rfc9943#section-9.4" derivedContent="RFC9943"/> of <xref target="RFC9943" format="default" sectionFormat="of" derivedContent="RFC9943"/>), realized by the resources defined in Sections <xref target="sec-transparency-service-keys" format="counter" sectionFormat="of" derivedContent="2.1"/> and <xref target="sec-individual-transparency-service-key" format="counter" sectionFormat="of" derivedContent="2.2"/>.</t>
+          </li>
+        </ul>
+        <t indent="0" pn="section-1.1-4">The mandatory-to-implement resources listed above are sufficient for an interoperable Transparency Service.</t>
+        <t indent="0" pn="section-1.1-5">The following aspects of <xref target="RFC9943" format="default" sectionFormat="of" derivedContent="RFC9943"/> are intentionally out of scope for this document and are not covered by this API:</t>
+        <ul spacing="normal" bare="false" empty="false" indent="3" pn="section-1.1-6">
+          <li pn="section-1.1-6.1">
+            <t indent="0" pn="section-1.1-6.1.1">The internal structure and operation of the Transparency Service's Verifiable Data Structure (<xref target="RFC9943" section="5.1.3" format="default" sectionFormat="of" derivedLink="https://rfc-editor.org/rfc/rfc9943#section-5.1.3" derivedContent="RFC9943"/>).</t>
+          </li>
+          <li pn="section-1.1-6.2">
+            <t indent="0" pn="section-1.1-6.2.1">The contents and evaluation of Registration Policies (<xref target="RFC9943" section="5.1.1" format="default" sectionFormat="of" derivedLink="https://rfc-editor.org/rfc/rfc9943#section-5.1.1" derivedContent="RFC9943"/>); this document only defines how the outcome of a policy decision is communicated to clients.</t>
+          </li>
+          <li pn="section-1.1-6.3">
+            <t indent="0" pn="section-1.1-6.3.1">The format and semantics of Signed Statements, Receipts, and Transparent Statements themselves, which are defined in <xref target="RFC9943" format="default" sectionFormat="of" derivedContent="RFC9943"/> and the COSE specifications referenced therein.</t>
+          </li>
+          <li pn="section-1.1-6.4">
+            <t indent="0" pn="section-1.1-6.4.1">Transports other than HTTP and bindings of these resources to other application protocols.</t>
+          </li>
+        </ul>
+      </section>
+      <section anchor="sec-terminology" numbered="true" removeInRFC="false" toc="include" pn="section-1.2">
+        <name slugifiedName="name-terminology">Terminology</name>
+        <t indent="0" pn="section-1.2-1">
+    The key words "<bcp14>MUST</bcp14>", "<bcp14>MUST NOT</bcp14>",
+    "<bcp14>REQUIRED</bcp14>", "<bcp14>SHALL</bcp14>", "<bcp14>SHALL NOT</bcp14>",
+    "<bcp14>SHOULD</bcp14>", "<bcp14>SHOULD NOT</bcp14>",
+    "<bcp14>RECOMMENDED</bcp14>", "<bcp14>NOT RECOMMENDED</bcp14>",
+    "<bcp14>MAY</bcp14>", and "<bcp14>OPTIONAL</bcp14>" in this document are to be
+    interpreted as described in BCP 14 <xref target="RFC2119" format="default" sectionFormat="of" derivedContent="RFC2119"/> <xref target="RFC8174" format="default" sectionFormat="of" derivedContent="RFC8174"/> when, and only when, they appear in all capitals, as
+    shown here.
+        </t>
+        <t indent="0" pn="section-1.2-2">This specification uses the terms "Signed Statement", "Receipt", "Transparent Statement", "Transparency Service", and "Registration Policy" as defined in <xref target="RFC9943" format="default" sectionFormat="of" derivedContent="RFC9943"/>.</t>
+        <t indent="0" pn="section-1.2-3">This specification uses "payload" as defined in <xref target="RFC9052" format="default" sectionFormat="of" derivedContent="RFC9052"/>.</t>
+      </section>
+    </section>
+    <section anchor="sec-resources" numbered="true" removeInRFC="false" toc="include" pn="section-2">
+      <name slugifiedName="name-resources">Resources</name>
+      <t indent="0" pn="section-2-1">All messages are sent as HTTP GET or POST requests.</t>
+      <t indent="0" pn="section-2-2">If the Transparency Service cannot process a client's request, it <bcp14>MUST</bcp14> return an HTTP 4xx or 5xx status code, and the body <bcp14>MUST</bcp14> be a Concise Problem Details object (<tt>application/concise-problem-details+cbor</tt>) <xref target="RFC9290" format="default" sectionFormat="of" derivedContent="RFC9290"/>.</t>
+      <t indent="0" pn="section-2-3">The Concise Problem Details object <bcp14>MUST</bcp14> contain the following fields:</t>
+      <ul spacing="normal" bare="false" empty="false" indent="3" pn="section-2-4">
+        <li pn="section-2-4.1">
+          <t indent="0" pn="section-2-4.1.1"><tt>title</tt>: A human-readable string identifying the error that prevented the Transparency Service from processing the request, ideally short and suitable for inclusion in log messages.</t>
+        </li>
+        <li pn="section-2-4.2">
+          <t indent="0" pn="section-2-4.2.1"><tt>detail</tt>: A human-readable string describing the error in more depth, ideally with sufficient detail to enable the error to be rectified.</t>
+        </li>
+      </ul>
+      <t indent="0" pn="section-2-5">As specified by <xref section="2" sectionFormat="of" target="RFC9290" format="default" derivedLink="https://rfc-editor.org/rfc/rfc9290#section-2" derivedContent="RFC9290"/>, the <tt>title</tt> and <tt>detail</tt> values use <tt>oltext</tt>, which is either an unadorned Concise Binary Object Representation (CBOR) text string (<tt>text</tt>) or a language-tagged text string (<tt>tag38</tt>).
+When a language needs to be identified explicitly, <tt>tag38</tt> carries a BCP 47 language tag as described in <xref section="A" sectionFormat="of" target="RFC9290" format="default" derivedLink="https://rfc-editor.org/rfc/rfc9290#appendix-A" derivedContent="RFC9290"/>.
+If no explicit or implicit language context is available, unadorned text is interpreted with the language tag <tt>en</tt>.</t>
+      <t indent="0" pn="section-2-6">SCRAPI is not a CoAP API, but Concise Problem Details objects <xref target="RFC9290" format="default" sectionFormat="of" derivedContent="RFC9290"/> provide a useful encoding for problem details and avoid the need to mix CBOR and JSON in resource or client implementations.</t>
+      <t indent="0" pn="section-2-7">The following are examples of errors. Note that the examples use "\" line wrapping as described in <xref target="RFC8792" format="default" sectionFormat="of" derivedContent="RFC8792"/>:
+      </t>
+      <sourcecode type="cbor-diag" markers="false" pn="section-2-8">
+NOTE: '\' line wrapping per RFC 8792
+
+{
+  / title /         -1: \
+            "Bad Signature Algorithm",
+  / detail /        -2: \
+            "Signing algorithm 'WalnutDSA' not supported"
+}</sourcecode>
+      <t indent="0" pn="section-2-9">Most error types are specific to the type of request and are defined in the respective subsections below.
+
+General exceptions that apply across all resources are malformed-request errors and rate-limiting responses. The "malformed" error type indicates that the Transparency Service could not parse the client's request because it did not comply with this document:</t>
+      <sourcecode type="cbor-diag" markers="false" pn="section-2-10">
+NOTE: '\' line wrapping per RFC 8792
+
+{
+  / title /         -1: \
+            "Malformed request",
+  / detail /        -2: \
+            "The request could not be parsed"
+}</sourcecode>
+      <t indent="0" pn="section-2-11">Per the guidance in <xref section="4.6" sectionFormat="of" target="RFC9205" format="default" derivedLink="https://rfc-editor.org/rfc/rfc9205#section-4.6" derivedContent="RFC9205"/>, the
+specific HTTP status codes shown in the examples throughout this document are illustrative.
+Status codes can be generated by generic HTTP components (caches, intermediaries, captive portals, gateways, etc.) that are not part of the Transparency Service, and the set of registered HTTP status codes can be extended over time.
+Therefore, clients <bcp14>MUST</bcp14> be prepared to handle any HTTP status code by falling back to the generic class semantics (1xx, 2xx, 3xx, 4xx, or 5xx) of the response when a more specific code is not recognized, and clients <bcp14>MUST</bcp14> rely on the Concise Problem Details object <xref target="RFC9290" format="default" sectionFormat="of" derivedContent="RFC9290"/> (when present) rather than the status code alone to determine the application-level cause of an error.</t>
+      <t indent="0" pn="section-2-12">Clients handle 5xx responses as defined in Sections <xref section="15.6" sectionFormat="bare" target="RFC9110" format="default" derivedLink="https://rfc-editor.org/rfc/rfc9110#section-15.6" derivedContent="RFC9110"/> and <xref section="9.2.2" sectionFormat="bare" target="RFC9110" format="default" derivedLink="https://rfc-editor.org/rfc/rfc9110#section-9.2.2" derivedContent="RFC9110"/> of <xref target="RFC9110" format="default" sectionFormat="of" derivedContent="RFC9110"/>.</t>
+      <t indent="0" pn="section-2-13">Note that in the case of any error response, the Transparency Service <bcp14>MAY</bcp14> include a <tt>Retry-After</tt> header field per <xref target="RFC9110" format="default" sectionFormat="of" derivedContent="RFC9110"/> in order to request a minimum time for the client to wait before retrying the request.
+In the absence of this header field, this document does not specify a minimum.</t>
+      <t indent="0" pn="section-2-14">As with the other error responses, when a client exceeds a configured rate limit on any Transparency Service resource (for example, by submitting requests or polling for a Receipt too frequently), the Transparency Service returns a 429 Too Many Requests response (see <xref target="sec-rate-limiting" format="default" sectionFormat="of" derivedContent="Section 5.3"/>), as in the following non-normative example:</t>
+      <sourcecode type="http-message" markers="false" pn="section-2-15">
+NOTE: '\' line wrapping per RFC 8792
+
+HTTP/1.1 429 Too Many Requests
+Content-Type: application/concise-problem-details+cbor
+Retry-After: &lt;seconds&gt;
+
+{
+  / title /         -1: \
+          "Too Many Requests",
+  / detail /        -2: \
+          "Only &lt;number&gt; requests per &lt;period&gt; are allowed."
+}</sourcecode>
+      <t indent="0" pn="section-2-16">The following subsections specify the HTTP resources required for conformance, as listed in <xref target="sec-scope" format="default" sectionFormat="of" derivedContent="Section 1.1"/>.</t>
+      <section anchor="sec-transparency-service-keys" numbered="true" removeInRFC="false" toc="include" pn="section-2.1">
+        <name slugifiedName="name-transparency-service-keys">Transparency Service Keys</name>
+        <t indent="0" pn="section-2.1-1">The Transparency Service Keys resource, located at <tt>/.well-known/scitt-keys</tt> (registered in accordance with <xref target="RFC8615" format="default" sectionFormat="of" derivedContent="RFC8615"/>; see <xref target="sec-well-known-uri-for-key-discovery" format="default" sectionFormat="of" derivedContent="Section 6.1"/>), is used to discover the public keys that can be used by Relying Parties to verify Receipts issued by the Transparency Service.</t>
+        <t indent="0" pn="section-2.1-2">Clients interact with this resource by issuing an HTTP GET request and <bcp14>MUST</bcp14> include <tt>Accept: application/cbor</tt> in the request.
+The Transparency Service <bcp14>MUST</bcp14> respond with a COSE Key Set, as defined in <xref section="7" sectionFormat="of" target="RFC9052" format="default" derivedLink="https://rfc-editor.org/rfc/rfc9052#section-7" derivedContent="RFC9052"/>, serialized as <tt>application/cbor</tt>.</t>
+        <t indent="0" pn="section-2.1-3">Request:</t>
+        <sourcecode type="http-message" markers="false" pn="section-2.1-4">
+GET /.well-known/scitt-keys HTTP/1.1
+Host: transparency.example
+Accept: application/cbor</sourcecode>
+        <t indent="0" pn="section-2.1-5">Response:</t>
+        <sourcecode type="http-message" markers="false" pn="section-2.1-6">
+HTTP/1.1 200 OK
+Content-Type: application/cbor
+
+Body (in CBOR diagnostic notation)
+
+[
+  {
+    -1:1,
+    -2:h'65eda5a1...9c08551d',
+    -3:h'1e52ed75...0084d19c',
+    1:2,
+    2:'kid1'
+  },
+  {
+    -1:1,
+    -2:h'bac5b11c...d6a09eff',
+    -3:h'20138bf8...bbfc117e',
+    1:2,
+    2:'kid2'
+  }
+]</sourcecode>
+        <t indent="0" pn="section-2.1-7">The Transparency Service <bcp14>MAY</bcp14> stop returning keys 
+it no longer uses to issue Receipts from that resource, following a reasonable delay.
+A delay is considered reasonable if it is sufficient for Relying Parties to have obtained the key needed to verify any previously issued Receipt.
+Consistent with the key management best practices described in Section 5.3.4 of <xref target="NIST.SP.800-57pt1r5" format="default" sectionFormat="of" derivedContent="NIST.SP.800-57pt1r5"/>, which distinguishes the originator-usage period (during which a private key is used to apply cryptographic protection) from the recipient-usage period (during which the corresponding public key is used to verify that protection), retired public keys used for signing <bcp14>SHOULD</bcp14> remain available for verification for as long as any Receipts signed with them may still need to be verified, unless an alternative key archival or distribution mechanism preserves verifiability for Relying Parties.
+Retaining retired keys has operational implications: The Transparency Service is responsible for storing those keys (and their associated metadata, such as <tt>kid</tt> values and validity periods) securely and continuously and for serving them via the Individual Transparency Service Key resource (see <xref target="sec-individual-transparency-service-key" format="default" sectionFormat="of" derivedContent="Section 2.2"/>) for the entire retention period.
+If retired public keys are not retained, Receipts issued under those keys can no longer be verified by Relying Parties using only the Transparency Service's published key material, which may break the verifiability of previously issued Receipts and disrupt downstream consumers that depend on long-term verification.</t>
+        <t indent="0" pn="section-2.1-8">A Transparency Service <bcp14>MAY</bcp14> include the <tt>Expires</tt> header field, as defined in <xref section="5.3" sectionFormat="of" target="RFC9111" format="default" derivedLink="https://rfc-editor.org/rfc/rfc9111#section-5.3" derivedContent="RFC9111"/>, in responses returned by this resource and by the Individual Transparency Service Key resource (<xref target="sec-individual-transparency-service-key" format="default" sectionFormat="of" derivedContent="Section 2.2"/>) to indicate how long clients may cache the returned keys.
+A Transparency Service <bcp14>MAY</bcp14> use the <tt>Cache-Control</tt> header field with the <tt>max-age</tt> directive, as defined in <xref section="5.2.2.1" sectionFormat="of" target="RFC9111" format="default" derivedLink="https://rfc-editor.org/rfc/rfc9111#section-5.2.2.1" derivedContent="RFC9111"/>, for the same purpose; when both are present, <tt>Cache-Control: max-age</tt> takes precedence per <xref section="4.2.1" sectionFormat="of" target="RFC9111" format="default" derivedLink="https://rfc-editor.org/rfc/rfc9111#section-4.2.1" derivedContent="RFC9111"/>.
+The cache lifetime indicated by these headers is a hint about server availability and does not constrain client retention. A Relying Party that holds a Receipt <bcp14>MUST</bcp14> retain the verification key for as long as it may need to verify that Receipt, independent of any cache lifetime indicated by the Transparency Service.</t>
+        <t indent="0" pn="section-2.1-9">The presence of these headers does not constitute a guarantee of key availability.
+A Transparency Service may still need to retire a key before any indicated cache lifetime has elapsed, for example, in response to suspected compromise or cryptographic algorithm deprecation.
+In such cases, a Relying Party that holds a Receipt signed with a retired key can request a fresh Receipt for the same Signed Statement at the same position in the Verifiable Data Structure, signed with a current key.</t>
+      </section>
+      <section anchor="sec-individual-transparency-service-key" numbered="true" removeInRFC="false" toc="include" pn="section-2.2">
+        <name slugifiedName="name-individual-transparency-ser">Individual Transparency Service Key</name>
+        <t indent="0" pn="section-2.2-1">The Individual Transparency Service Key sub-resource, located at <tt>/.well-known/scitt-keys/{kid_value}</tt>, is used to resolve a single public key from a <tt>kid</tt> value contained in a Receipt previously issued by the Transparency Service.</t>
+        <t indent="0" pn="section-2.2-2">Clients interact with this sub-resource by issuing an HTTP GET request and <bcp14>MUST</bcp14> include <tt>Accept: application/cbor</tt> in the request.
+The Transparency Service <bcp14>MUST</bcp14> respond with either a single COSE Key (as defined in <xref section="7" sectionFormat="of" target="RFC9052" format="default" derivedLink="https://rfc-editor.org/rfc/rfc9052#section-7" derivedContent="RFC9052"/>) serialized as <tt>application/cbor</tt> or a 404 status if no matching key is found.</t>
+        <t indent="0" pn="section-2.2-3">Request:</t>
+        <sourcecode type="http-message" markers="false" pn="section-2.2-4">
+GET /.well-known/scitt-keys/{kid_value} HTTP/1.1
+Host: transparency.example
+Accept: application/cbor</sourcecode>
+        <t indent="0" pn="section-2.2-5">Response:</t>
+        <sourcecode type="http-message" markers="false" pn="section-2.2-6">
+HTTP/1.1 200 OK
+Content-Type: application/cbor
+
+Body (in CBOR diagnostic notation)
+
+{
+  -1:1,
+  -2:h'bac5b11c...d6a09eff',
+  -3:h'20138bf8...bbfc117e',
+  1:2,
+  2:'kid_value'
+}</sourcecode>
+        <t indent="0" pn="section-2.2-7">The following expected error is defined for the condition described below.
+When this condition is encountered, an implementation <bcp14>MUST</bcp14> return an error response that is a valid Concise Problem Details object <xref target="RFC9290" format="default" sectionFormat="of" derivedContent="RFC9290"/>.
+Implementations <bcp14>SHOULD</bcp14> use the error defined below, unless another error that is valid per <xref target="RFC9290" format="default" sectionFormat="of" derivedContent="RFC9290"/> better describes the condition:</t>
+        <sourcecode type="http-message" markers="false" pn="section-2.2-8">
+HTTP/1.1 404 Not Found
+Content-Type: application/concise-problem-details+cbor
+
+{
+  / title /         -1: "No such key",
+  / detail /        -2: "No key could be found for this kid value"
+}</sourcecode>
+        <t indent="0" pn="section-2.2-9">To avoid requiring clients to infer an encoding convention from any particular <tt>kid</tt> value, this document specifies that the base64url form is always valid.
+For every <tt>kid</tt> value used by the service, this resource <bcp14>MUST</bcp14> accept the base64url encoding of the <tt>kid</tt> value, without padding, as <tt>{kid_value}</tt>.
+If a <tt>kid</tt> value is safe for use as a URI path segment without percent-encoding, this resource <bcp14>MUST</bcp14> also accept the <tt>kid</tt> value itself as <tt>{kid_value}</tt>.
+Both forms, when present, identify the same key.
+A Transparency Service <bcp14>MUST NOT</bcp14> use <tt>kid</tt> values whose raw and base64url forms would make the same URL identify different keys.</t>
+        <t indent="0" pn="section-2.2-10"><xref section="2" sectionFormat="of" target="RFC7515" format="default" derivedLink="https://rfc-editor.org/rfc/rfc7515#section-2" derivedContent="RFC7515"/> specifies base64url encoding as follows:</t>
+        <blockquote pn="section-2.2-11">
+          <t indent="0" pn="section-2.2-11.1">Base64 encoding using the URL- and filename-safe character set
+defined in Section 5 of RFC 4648 <xref target="RFC4648" format="default" sectionFormat="of" derivedContent="RFC4648"/>, with all trailing '='
+characters omitted (as permitted by Section <xref target="RFC4648" section="3.2" sectionFormat="bare" format="default" derivedLink="https://rfc-editor.org/rfc/rfc4648#section-3.2" derivedContent="RFC4648"/> [of <xref target="RFC4648" format="default" sectionFormat="of" derivedContent="RFC4648"/>]) and without the inclusion of any line breaks,
+whitespace, or other additional characters.  Note that the base64url
+encoding of the empty octet sequence is the empty string.
+(See Appendix <xref target="RFC7515" section="C" sectionFormat="bare" format="default" derivedLink="https://rfc-editor.org/rfc/rfc7515#appendix-C" derivedContent="RFC7515"/> [of <xref target="RFC7515" format="default" sectionFormat="of" derivedContent="RFC7515"/>] for notes on implementing base64url
+encoding without padding.)</t>
+        </blockquote>
+        <t indent="0" pn="section-2.2-12">It is <bcp14>RECOMMENDED</bcp14> to use COSE Key Thumbprint, as defined in <xref target="RFC9679" format="default" sectionFormat="of" derivedContent="RFC9679"/>, as the mechanism to assign a <tt>kid</tt> to Transparency Service keys.
+<xref target="RFC9679" format="default" sectionFormat="of" derivedContent="RFC9679"/> provides a well-specified, canonical method to deterministically derive a unique <tt>kid</tt> value directly from the COSE Key itself.
+Using this mechanism offers several benefits to implementers:</t>
+        <ul spacing="normal" bare="false" empty="false" indent="3" pn="section-2.2-13">
+          <li pn="section-2.2-13.1">
+            <t indent="0" pn="section-2.2-13.1.1">it ensures that the <tt>kid</tt> is uniquely and reproducibly bound to the key material</t>
+          </li>
+          <li pn="section-2.2-13.2">
+            <t indent="0" pn="section-2.2-13.2.1">it removes the need for an out-of-band identifier assignment process</t>
+          </li>
+          <li pn="section-2.2-13.3">
+            <t indent="0" pn="section-2.2-13.3.1">it enables independent parties to compute and verify the same <tt>kid</tt> for a given key, which simplifies key discovery and reduces the risk of <tt>kid</tt> collisions across Transparency Services</t>
+          </li>
+        </ul>
+      </section>
+      <section anchor="sec-register-signed-statement" numbered="true" removeInRFC="false" toc="include" pn="section-2.3">
+        <name slugifiedName="name-register-signed-statement">Register Signed Statement</name>
+        <t indent="0" pn="section-2.3-1">The Register Signed Statement resource instructs a Transparency Service to register a Signed Statement on its log.
+Since log implementations may take many seconds or longer to reach finality, this API provides an asynchronous mode that returns a locator for the eventual Receipt resource, which the client can poll to retrieve the Receipt once registration completes.</t>
+        <t indent="0" pn="section-2.3-2">The following is a non-normative example of an HTTP request to register a Signed Statement:</t>
+        <t indent="0" pn="section-2.3-3">Request:</t>
+        <sourcecode type="http-message" markers="false" pn="section-2.3-4">
+POST /entries HTTP/1.1
+Host: transparency.example
+Accept: application/cbor
+Accept: application/cose
+Content-Type: application/cose
+
+Body (in CBOR diagnostic notation)
+
+18([ / COSE Sign1           /
+  &lt;&lt;{
+    / signature alg         / 1:  -35, # ES384
+    / key identifier        / 4:   h'75726e3a...32636573',
+    / cose sign1 type       / 16:  "application/example+cose",
+    / payload-hash-alg      / 258: -16, # SHA-256
+    / preimage-content-type / 259: "application/spdx+json",
+    / payload-location      / 260: "https://.../manifest.json",
+    / CWT Claims            / 15: {
+      / Issuer  / 1: "vendor.example",
+      / Subject / 2: "vendor.product.example",
+    }
+  }&gt;&gt;,                          / Protected Header   /
+  {},                           / Unprotected Header /
+  / Payload, SHA-256 digest of file stored at payload-location /
+  h'935b5a91...e18a588a',
+  h'269cd68f4211dffc...0dcb29c' / Signature /
+])</sourcecode>
+        <t indent="0" pn="section-2.3-5">A Transparency Service verifies the Signed Statement as part of applying its Registration Policy.</t>
+        <t indent="0" pn="section-2.3-6">The Registration Policy for the Transparency Service <bcp14>MUST</bcp14> be applied before any additional processing.
+The details of Registration Policies are out of scope for this document.</t>
+        <t indent="0" pn="section-2.3-7">Signed Statements <bcp14>MAY</bcp14> use detached payloads, as described in <xref target="RFC9943" format="default" sectionFormat="of" derivedContent="RFC9943"/>.
+When a Signed Statement is submitted with a detached payload,
+the Transparency Service still requires access to the payload content in order to verify the signature as part of applying the Registration Policy.
+The mechanism by which the payload is made available to the Transparency Service is implementation specific.</t>
+        <t indent="0" pn="section-2.3-8">Response:</t>
+        <t indent="0" pn="section-2.3-9">The response is one of those described in the following subsections.</t>
+        <section anchor="sec-status-201-registration-is-successful" numbered="true" removeInRFC="false" toc="include" pn="section-2.3.1">
+          <name slugifiedName="name-status-201-registration-is-">Status 201 - Registration Is Successful</name>
+          <t indent="0" pn="section-2.3.1-1">If the Transparency Service is able to produce a Receipt within a reasonable time, it <bcp14>MAY</bcp14> return it directly. The following example uses a SHA-256 Merkle Tree <xref target="RFC9162" format="default" sectionFormat="of" derivedContent="RFC9162"/>.</t>
+          <sourcecode type="http-message" markers="false" pn="section-2.3.1-2">
+HTTP/1.1 201 Created
+Location: https://transparency.example/entries/67ed...befe
+Content-Type: application/cose
+
+Body (in CBOR diagnostic notation)
+
+/ cose-sign1 / 18([
+  / protected   / &lt;&lt;{
+    / key / 4 : b64'mxA4KiOkQFZ-dkLebSo3mLOEPR7rN8XtxkJe45xuyJk',
+    / algorithm / 1 : -7,  # ES256
+    / vds       / 395 : 1, # RFC9162_SHA256
+    / claims / 15 : {
+      / issuer  / 1 : "https://blue.notary.example",
+      / subject / 2 : "https://green.software.example/cli@v1.2.3",
+    },
+  }&gt;&gt;,
+  / unprotected / {
+    / proofs / 396 : {
+      / inclusion / -1 : [
+        &lt;&lt;[
+          / size / 9, / leaf / 8,
+          / inclusion path /
+          [ h'7558a95f...e02e35d6' ]
+        ]&gt;&gt;
+      ],
+    },
+  },
+  / payload     / null,
+  / signature   / h'02d227ed...ccd3774f'
+])</sourcecode>
+          <t indent="0" pn="section-2.3.1-3">The response contains the Receipt for the Signed Statement.
+The response <bcp14>MUST</bcp14> contain a <tt>Location</tt> header field whose value is the URL of the Receipt resource (see <xref target="sec-resolve-receipt" format="default" sectionFormat="of" derivedContent="Section 2.4"/>).
+Fresh Receipts may be requested through the resource identified in the <tt>Location</tt> header field.</t>
+          <t indent="0" pn="section-2.3.1-4">Transparency Services that support both synchronous and asynchronous registration <bcp14>MUST</bcp14> return the same <tt>Location</tt> URL for the same registered Signed Statement regardless of which registration mode was used.</t>
+        </section>
+        <section anchor="sec-status-202-registration-is-running" numbered="true" removeInRFC="false" toc="include" pn="section-2.3.2">
+          <name slugifiedName="name-status-202-registration-is-">Status 202 - Registration Is Running</name>
+          <t indent="0" pn="section-2.3.2-1">In cases where the registration request is accepted but the Transparency Service is not able to produce a Receipt in a reasonable time, it returns a 202 Accepted response, as shown in this non-normative example:</t>
+          <sourcecode type="http-message" markers="false" pn="section-2.3.2-2">
+HTTP/1.1 202 Accepted
+Location: https://transparency.example/entries/67ed...befe
+Content-Length: 0
+Retry-After: &lt;seconds&gt;</sourcecode>
+          <t indent="0" pn="section-2.3.2-3">The response <bcp14>MUST</bcp14> contain a <tt>Location</tt> header field whose value is the URL of the eventual Receipt resource (see <xref target="sec-resolve-receipt" format="default" sectionFormat="of" derivedContent="Section 2.4"/>).
+The client polls this resource to retrieve the Receipt once registration completes.</t>
+          <t indent="0" pn="section-2.3.2-4">The Transparency Service <bcp14>MAY</bcp14> include a <tt>Retry-After</tt> header field in the HTTP response to help with polling.</t>
+        </section>
+        <section anchor="sec-status-400-invalid-client-request" numbered="true" removeInRFC="false" toc="include" pn="section-2.3.3">
+          <name slugifiedName="name-status-400-invalid-client-r">Status 400 - Invalid Client Request</name>
+          <t indent="0" pn="section-2.3.3-1">The following expected errors are defined for the conditions described below.
+When such a condition is encountered, an implementation <bcp14>MUST</bcp14> return an error response that is a valid Concise Problem Details object <xref target="RFC9290" format="default" sectionFormat="of" derivedContent="RFC9290"/>.
+Implementations <bcp14>SHOULD</bcp14> use the corresponding error defined below, unless another error that is valid per <xref target="RFC9290" format="default" sectionFormat="of" derivedContent="RFC9290"/> better describes the condition.</t>
+          <sourcecode type="http-message" markers="false" pn="section-2.3.3-2">
+NOTE: '\' line wrapping per RFC 8792
+
+HTTP/1.1 400 Bad Request
+Content-Type: application/concise-problem-details+cbor
+
+{
+  / title /         -1: \
+          "Bad Signature Algorithm",
+  / detail /        -2: \
+          "Signed Statement contained a non-supported algorithm"
+}</sourcecode>
+          <sourcecode type="http-message" markers="false" pn="section-2.3.3-3">
+NOTE: '\' line wrapping per RFC 8792
+
+HTTP/1.1 400 Bad Request
+Content-Type: application/concise-problem-details+cbor
+
+{
+  / title /         -1: \
+          "Confirmation Missing",
+  / detail /        -2: \
+          "Signed Statement did not contain proof of possession"
+}</sourcecode>
+          <sourcecode type="http-message" markers="false" pn="section-2.3.3-4">
+NOTE: '\' line wrapping per RFC 8792
+
+HTTP/1.1 400 Bad Request
+Content-Type: application/concise-problem-details+cbor
+
+{
+  / title /         -1: \
+          "Payload Missing",
+  / detail /        -2: \
+          "Signed Statement payload must be present"
+}</sourcecode>
+          <sourcecode type="http-message" markers="false" pn="section-2.3.3-5">
+NOTE: '\' line wrapping per RFC 8792
+
+HTTP/1.1 400 Bad Request
+Content-Type: application/concise-problem-details+cbor
+
+{
+  / title /         -1: \
+          "Rejected",
+  / detail /        -2: \
+          "Signed Statement not accepted by the current \
+          Registration Policy"
+}</sourcecode>
+        </section>
+      </section>
+      <section anchor="sec-resolve-receipt" numbered="true" removeInRFC="false" toc="include" pn="section-2.4">
+        <name slugifiedName="name-resolve-receipt">Resolve Receipt</name>
+        <t indent="0" pn="section-2.4-1">The Resolve Receipt resource resolves the Receipt for a given entry ID.
+It is the resource identified by the <tt>Location</tt> header field returned in the 201 Created or 202 Accepted response to a registration request (see <xref target="sec-register-signed-statement" format="default" sectionFormat="of" derivedContent="Section 2.3"/>), and it may also be used at any later time to obtain a fresh Receipt for a previously registered Signed Statement.</t>
+        <t indent="0" pn="section-2.4-2">A client polls this resource to obtain the Receipt.
+The response is one of the following:</t>
+        <ul spacing="normal" bare="false" empty="false" indent="3" pn="section-2.4-3">
+          <li pn="section-2.4-3.1">
+            <t indent="0" pn="section-2.4-3.1.1">200, once registration is complete and the Receipt is available;</t>
+          </li>
+          <li pn="section-2.4-3.2">
+            <t indent="0" pn="section-2.4-3.2.1">204, while registration is still in progress; or</t>
+          </li>
+          <li pn="section-2.4-3.3">
+            <t indent="0" pn="section-2.4-3.3.1">404, if no Receipt exists for the entry ID, including when registration has failed.</t>
+          </li>
+        </ul>
+        <t indent="0" pn="section-2.4-4">Request:</t>
+        <sourcecode type="http-message" markers="false" pn="section-2.4-5">
+GET /entries/67ed41f1de6a...cfc158694ed0befe HTTP/1.1
+Host: transparency.example
+Accept: application/cose</sourcecode>
+        <t indent="0" pn="section-2.4-6">Response:</t>
+        <t indent="0" pn="section-2.4-7">The response is one of those described in the following subsections.</t>
+        <section anchor="sec-status-200-ok" numbered="true" removeInRFC="false" toc="include" pn="section-2.4.1">
+          <name slugifiedName="name-status-200-ok">Status 200 - OK</name>
+          <t indent="0" pn="section-2.4.1-1">If the Receipt is found:</t>
+          <sourcecode type="http-message" markers="false" pn="section-2.4.1-2">
+HTTP/1.1 200 OK
+Location: https://transparency.example/entries/67ed...befe
+Content-Type: application/cose
+
+Body (in CBOR diagnostic notation)
+
+/ cose-sign1 / 18([
+  / protected   / &lt;&lt;{
+    / key / 4 : b64'mxA4KiOkQFZ-dkLebSo3mLOEPR7rN8XtxkJe45xuyJk',
+    / algorithm / 1 : -7,  # ES256
+    / vds       / 395 : 1, # RFC9162_SHA256
+    / claims / 15 : {
+      / issuer  / 1 : "https://blue.notary.example",
+      / subject / 2 : "https://green.software.example/cli@v1.2.3",
+    },
+  }&gt;&gt;,
+  / unprotected / {
+    / proofs / 396 : {
+      / inclusion / -1 : [
+        &lt;&lt;[
+          / size / 9, / leaf / 8,
+          / inclusion path /
+          [ h'7558a95f...e02e35d6' ]
+        ]&gt;&gt;
+      ],
+    },
+  },
+  / payload     / null,
+  / signature   / h'02d227ed...ccd3774f'
+])</sourcecode>
+        </section>
+        <section anchor="sec-status-204-registration-is-running" numbered="true" removeInRFC="false" toc="include" pn="section-2.4.2">
+          <name slugifiedName="name-status-204-registration-is-">Status 204 - Registration Is Running</name>
+          <t indent="0" pn="section-2.4.2-1">If the registration identified by the entry ID is still in progress, the Transparency Service returns a 204 No Content response, as in this non-normative example:</t>
+          <sourcecode type="http-message" markers="false" pn="section-2.4.2-2">
+HTTP/1.1 204 No Content
+Retry-After: &lt;seconds&gt;
+Cache-Control: no-store</sourcecode>
+          <t indent="0" pn="section-2.4.2-3">The Transparency Service <bcp14>MAY</bcp14> include a <tt>Retry-After</tt> header field in the HTTP response to help with polling.
+Because a 204 response is transient and the resource is expected to return a Receipt once registration completes, the Transparency Service <bcp14>SHOULD</bcp14> set <tt>Cache-Control: no-store</tt> to prevent caching of the in-progress response.</t>
+        </section>
+        <section anchor="sec-status-404-not-found" numbered="true" removeInRFC="false" toc="include" pn="section-2.4.3">
+          <name slugifiedName="name-status-404-not-found">Status 404 - Not Found</name>
+          <t indent="0" pn="section-2.4.3-1">If there is no Receipt found for the specified entry ID, the Transparency Service <bcp14>MUST</bcp14> respond with a 4xx-class status code (typically 404 Not Found) and a Concise Problem Details object <xref target="RFC9290" format="default" sectionFormat="of" derivedContent="RFC9290"/>, as in the following example:</t>
+          <sourcecode type="http-message" markers="false" pn="section-2.4.3-2">
+NOTE: '\' line wrapping per RFC 8792
+
+HTTP/1.1 404 Not Found
+Content-Type: application/concise-problem-details+cbor
+
+{
+  / title /         -1: \
+          "Not Found",
+  / detail /        -2: \
+          "Receipt with entry ID &lt;id&gt; not known \
+          to this Transparency Service"
+}</sourcecode>
+          <t indent="0" pn="section-2.4.3-3">A 404 response is also returned when an asynchronous registration has failed and no Receipt will be produced.
+In that case, the Transparency Service <bcp14>MAY</bcp14> enrich the Concise Problem Details object with application-specific detail explaining why registration did not complete, as in this non-normative example:</t>
+          <sourcecode type="http-message" markers="false" pn="section-2.4.3-4">
+NOTE: '\' line wrapping per RFC 8792
+
+HTTP/1.1 404 Not Found
+Content-Type: application/concise-problem-details+cbor
+
+{
+  / title /         -1: \
+          "Registration Failed",
+  / detail /        -2: \
+          "Signed Statement with entry ID &lt;id&gt; could not \
+          be persisted to the log"
+}</sourcecode>
+          <t indent="0" pn="section-2.4.3-5">As an example, a successful asynchronous registration followed by Receipt resolution uses the following sequence, where "TS" is the Transparency Service:</t>
+          <artwork align="left" pn="section-2.4.3-6">
+Initial exchange:
+
+Client --- POST /entries (Signed Statement) --&gt; TS
+Client &lt;-- 202 Location: .../entries/123    --- TS
+
+It may happen zero or more times:
+
+Client --- GET .../entries/123              --&gt; TS
+Client &lt;-- 204 Retry-After: &lt;seconds&gt;       --- TS
+
+Finally:
+
+Client --- GET .../entries/123              --&gt; TS
+Client &lt;-- 200 (Receipt)                    --- TS
+</artwork>
+        </section>
+      </section>
+    </section>
+    <section anchor="sec-privacy-considerations" numbered="true" removeInRFC="false" toc="include" pn="section-3">
+      <name slugifiedName="name-privacy-considerations">Privacy Considerations</name>
+      <t indent="0" pn="section-3-1">The privacy considerations in <xref target="RFC9943" section="8" format="default" sectionFormat="of" derivedLink="https://rfc-editor.org/rfc/rfc9943#section-8" derivedContent="RFC9943"/> apply to this document.</t>
+    </section>
+    <section anchor="sec-security-considerations" numbered="true" removeInRFC="false" toc="include" pn="section-4">
+      <name slugifiedName="name-security-considerations">Security Considerations</name>
+      <section anchor="sec-general-scope" numbered="true" removeInRFC="false" toc="include" pn="section-4.1">
+        <name slugifiedName="name-general-scope">General Scope</name>
+        <t indent="0" pn="section-4.1-1">This document describes the interoperable API for client calls to, and implementations of, a Transparency Service as specified in <xref target="RFC9943" format="default" sectionFormat="of" derivedContent="RFC9943"/>.
+As such, this section addresses only the security considerations that are relevant at that implementation layer.
+All questions of security of the related COSE formats, algorithm choices, cryptographic envelopes, verifiable data structures, and the like are handled elsewhere and are out of scope for this document.</t>
+      </section>
+      <section anchor="sec-applicable-environment" numbered="true" removeInRFC="false" toc="include" pn="section-4.2">
+        <name slugifiedName="name-applicable-environment">Applicable Environment</name>
+        <t indent="0" pn="section-4.2-1">SCITT is concerned with issues of cross-boundary, supply-chain-wide data integrity and, as such, must assume a very wide range of deployment environments.
+Thus, no assumptions can be made about the security of the computing environment in which any client implementation of this specification runs.</t>
+      </section>
+      <section anchor="sec-authentication" numbered="true" removeInRFC="false" toc="include" pn="section-4.3">
+        <name slugifiedName="name-authentication">Authentication</name>
+        <t indent="0" pn="section-4.3-1">Authentication is out of scope for this document.
+Implementations <bcp14>MAY</bcp14> authenticate clients, for example, for the purposes of authorization or preventing denial-of-service (DoS) attacks.
+If authentication is not implemented, rate limiting or other DoS mitigations <bcp14>MUST</bcp14> be implemented.</t>
+      </section>
+      <section anchor="sec-threat-model" numbered="true" removeInRFC="false" toc="include" pn="section-4.4">
+        <name slugifiedName="name-threat-model">Threat Model</name>
+        <section anchor="sec-in-scope" numbered="true" removeInRFC="false" toc="include" pn="section-4.4.1">
+          <name slugifiedName="name-in-scope">In Scope</name>
+          <t indent="0" pn="section-4.4.1-1">The most serious threats to implementations on Transparency Services are ones that would cause the failure of their main promises, namely:</t>
+          <ul spacing="normal" bare="false" empty="false" indent="3" pn="section-4.4.1-2">
+            <li pn="section-4.4.1-2.1">
+              <t indent="0" pn="section-4.4.1-2.1.1">Threats to strong identification, for example, representing the Statements from one Issuer as those of another</t>
+            </li>
+            <li pn="section-4.4.1-2.2">
+              <t indent="0" pn="section-4.4.1-2.2.1">Threats to payload integrity, for example, changing the contents of a Signed Statement before making it transparent</t>
+            </li>
+            <li pn="section-4.4.1-2.3">
+              <t indent="0" pn="section-4.4.1-2.3.1">Threats to non-equivocation, for example, attacks enabling the presentation or verification of divergent proofs for the same Statement payload</t>
+            </li>
+          </ul>
+          <section anchor="sec-denial-of-service-attacks" numbered="true" removeInRFC="false" toc="exclude" pn="section-4.4.1.1">
+            <name slugifiedName="name-denial-of-service-attacks">Denial-of-Service Attacks</name>
+            <t indent="0" pn="section-4.4.1.1-1">While DoS attacks are very hard to defend against completely, and Transparency Services are unlikely to be in the critical path of any safety-liable operation, any attack that could cause the <em>silent</em> failure of Signed Statement registration, for example, should be considered in scope.</t>
+            <t indent="0" pn="section-4.4.1.1-2">The impact of DoS attacks can be detected by a client checking that the Transparency Service has registered any submitted Signed Statement and returned a Receipt.
+Since verification of Receipts does not require the involvement of the Transparency Service, a DoS attack cannot cause the silent loss of a registration.
+However, this relies on clients actively checking for Receipts and does not prevent the disruption itself.</t>
+            <t indent="0" pn="section-4.4.1.1-3">Clients of Transparency Services that need to detect delayed or lost registrations <bcp14>MUST</bcp14> ensure that Receipts are available for their registered Statements, either periodically or as needed, depending on the use case.</t>
+            <t indent="0" pn="section-4.4.1.1-4">Beyond this, implementers of Transparency Services <bcp14>MUST</bcp14> follow general good practice for defending against network attacks such as flooding, including defenses such as rate limiting.</t>
+          </section>
+          <section anchor="sec-eavesdropping" numbered="true" removeInRFC="false" toc="exclude" pn="section-4.4.1.2">
+            <name slugifiedName="name-eavesdropping">Eavesdropping</name>
+            <t indent="0" pn="section-4.4.1.2-1">Since the purpose of this API is to ultimately put the message payloads on an Append-only Log, there is limited risk of eavesdropping.
+Nonetheless, transparency may mean "within a limited community" rather than "in full public", so implementers <bcp14>MUST</bcp14> add protections against on-path attacks and network eavesdropping, such as TLS.</t>
+          </section>
+          <section anchor="sec-message-modification-attacks" numbered="true" removeInRFC="false" toc="exclude" pn="section-4.4.1.3">
+            <name slugifiedName="name-message-modification-attack">Message Modification Attacks</name>
+            <t indent="0" pn="section-4.4.1.3-1">Modification attacks are mitigated by the use of the Issuer signature on the Signed Statement.</t>
+          </section>
+          <section anchor="sec-message-insertion-attacks" numbered="true" removeInRFC="false" toc="exclude" pn="section-4.4.1.4">
+            <name slugifiedName="name-message-insertion-attacks">Message Insertion Attacks</name>
+            <t indent="0" pn="section-4.4.1.4-1">Insertion attacks are mitigated by the use of the Issuer signature on the Signed Statement; therefore, care must be taken in the protection of Issuer keys and credentials to avoid theft and impersonation.</t>
+          </section>
+        </section>
+        <section anchor="sec-out-of-scope" numbered="true" removeInRFC="false" toc="include" pn="section-4.4.2">
+          <name slugifiedName="name-out-of-scope">Out of Scope</name>
+          <section anchor="sec-replay-attacks" numbered="true" removeInRFC="false" toc="exclude" pn="section-4.4.2.1">
+            <name slugifiedName="name-replay-attacks">Replay Attacks</name>
+            <t indent="0" pn="section-4.4.2.1-1">Replay attacks are not particularly concerning for SCITT or SCRAPI:
+Once a Signed Statement is made, it is intended to be immutable and non-repudiable, so making it twice should not lead to any particular issues.
+There could be issues at the payload level (for instance, the statement "it is raining" may be true when first submitted but not when replayed), but, being payload-agnostic, implementations of SCITT cannot be required to address such issues.</t>
+            <t indent="0" pn="section-4.4.2.1-2">If the semantic content of the payload is time-dependent and susceptible to replay attacks in this way, then timestamps <bcp14>MUST</bcp14> be added to the protected header signed by the Issuer.
+The <tt>iat</tt> claim in a <tt>CWT_Claims</tt> header parameter <xref target="RFC9597" format="default" sectionFormat="of" derivedContent="RFC9597"/> <bcp14>MUST</bcp14> be used when the Issuer provides the timestamp itself. When a timestamp from a third party is required, the COSE header parameters defined in <xref target="RFC9921" format="default" sectionFormat="of" derivedContent="RFC9921"/> for including timestamp tokens <xref target="RFC3161" format="default" sectionFormat="of" derivedContent="RFC3161"/> or a similar mechanism (for example, an Epoch Marker Claim <xref target="I-D.ietf-rats-epoch-markers" format="default" sectionFormat="of" derivedContent="EPOCH-MARKERS"/> in the <tt>CWT_Claims</tt> header parameter) <bcp14>SHOULD</bcp14> be used, unless another protected-header mechanism is specified by the applicable profile.
+Other mechanisms for including timestamps in the protected header <bcp14>MAY</bcp14> also be used.</t>
+          </section>
+          <section anchor="sec-message-deletion-attacks" numbered="true" removeInRFC="false" toc="exclude" pn="section-4.4.2.2">
+            <name slugifiedName="name-message-deletion-attacks">Message Deletion Attacks</name>
+            <t indent="0" pn="section-4.4.2.2-1">Once registered with a Transparency Service, Signed Statements cannot be deleted.  Thus, any message deletion attack must occur prior to registration, in which case it is indistinguishable from an on-path or DoS attack on this interface.</t>
+          </section>
+          <section anchor="sec-use-of-unauthenticated-http-metadata" numbered="true" removeInRFC="false" toc="exclude" pn="section-4.4.2.3">
+            <name slugifiedName="name-use-of-unauthenticated-http">Use of Unauthenticated HTTP Metadata</name>
+            <t indent="0" pn="section-4.4.2.3-1">Implementations that serve multiple application profiles <bcp14>MAY</bcp14> use unauthenticated HTTP-layer signals, such as request headers or distinct registration endpoints, to route incoming Signed Statements to
+profile-specific processing.</t>
+            <t indent="0" pn="section-4.4.2.3-2">However, these signals are not signed, are not committed to the Verifiable Data Structure, and cannot be replayed by Auditors.</t>
+            <t indent="0" pn="section-4.4.2.3-3">Implementations <bcp14>MUST NOT</bcp14> use unauthenticated signals as authoritative inputs to the registration decision.</t>
+            <t indent="0" pn="section-4.4.2.3-4">Implementations that use such signals for early dispatch <bcp14>MUST</bcp14> ensure that any processing decisions that affect the outcome of registration are fully determined by authenticated inputs or are otherwise captured in the Verifiable Data Structure, such that the registration process remains deterministic and replayable by Auditors.</t>
+            <t indent="0" pn="section-4.4.2.3-5">The authoritative identification of the application profile is carried within the protected header or payload of the Signed Statement and <bcp14>MUST</bcp14> be verified after signature authentication.</t>
+          </section>
+        </section>
+      </section>
+    </section>
+    <section anchor="sec-operational-considerations" numbered="true" removeInRFC="false" toc="include" pn="section-5">
+      <name slugifiedName="name-operational-considerations">Operational Considerations</name>
+      <section anchor="sec-client-retry-behavior" numbered="true" removeInRFC="false" toc="include" pn="section-5.1">
+        <name slugifiedName="name-client-retry-behavior">Client Retry Behavior</name>
+        <t indent="0" pn="section-5.1-1">Aggressive client retry or polling behavior can significantly impact a Transparency Service, increasing load and, in extreme cases, amplifying transient failures into sustained outages.</t>
+        <t indent="0" pn="section-5.1-2">Clients that retry a request <bcp14>MUST</bcp14> honor any <tt>Retry-After</tt> header field (defined in <xref section="10.2.3" sectionFormat="of" target="RFC9110" format="default" derivedLink="https://rfc-editor.org/rfc/rfc9110#section-10.2.3" derivedContent="RFC9110"/>) returned by the Transparency Service, treating it as a minimum interval before retrying.
+In its absence, clients that retry a request <bcp14>MUST</bcp14> apply exponential backoff with jitter, cap the total number of retries, and avoid synchronizing retries across clients.</t>
+      </section>
+      <section anchor="sec-server-side-retry-configuration" numbered="true" removeInRFC="false" toc="include" pn="section-5.2">
+        <name slugifiedName="name-server-side-retry-configura">Server-Side Retry Configuration</name>
+        <t indent="0" pn="section-5.2-1">Operators <bcp14>SHOULD</bcp14> configure a minimum retry interval appropriate for the expected registration latency and service capacity and <bcp14>MAY</bcp14> communicate it to clients via the <tt>Retry-After</tt> header field on relevant responses (e.g., 202, 204, 429, and 503), unless the service does not support client polling or retries for those responses. The interval should account for worst-case registration time, sustainable request volume, and intermediary behavior.</t>
+      </section>
+      <section anchor="sec-rate-limiting" numbered="true" removeInRFC="false" toc="include" pn="section-5.3">
+        <name slugifiedName="name-rate-limiting">Rate Limiting</name>
+        <t indent="0" pn="section-5.3-1">As noted in Sections <xref target="sec-authentication" format="counter" sectionFormat="of" derivedContent="4.3"/> and <xref target="sec-denial-of-service-attacks" format="counter" sectionFormat="of" derivedContent="4.4.1.1"/>, rate limiting or other DoS mitigations are required.
+The specific per-client policy is implementation dependent and typically varies with whether and how clients are authenticated (e.g., per identity for authenticated clients versus per source IP for unauthenticated clients), the cost of the operation, and the deployment environment.</t>
+        <t indent="0" pn="section-5.3-2">When a client exceeds the configured rate limit, the Transparency Service <bcp14>MUST</bcp14> return a 429 response (see the example in <xref target="sec-resources" format="default" sectionFormat="of" derivedContent="Section 2"/>) and <bcp14>MAY</bcp14> include a <tt>Retry-After</tt> header field.</t>
+      </section>
+    </section>
+    <section anchor="sec-iana-considerations" numbered="true" removeInRFC="false" toc="include" pn="section-6">
+      <name slugifiedName="name-iana-considerations">IANA Considerations</name>
+      <section anchor="sec-well-known-uri-for-key-discovery" numbered="true" removeInRFC="false" toc="include" pn="section-6.1">
+        <name slugifiedName="name-well-known-uri-for-key-disc">Well-Known URI for Key Discovery</name>
+        <t indent="0" pn="section-6.1-1">IANA has registered the following URI suffix in the "Well-Known URIs" registry in accordance with <xref target="RFC8615" format="default" sectionFormat="of" derivedContent="RFC8615"/>.
+The normative behavior of this resource and its <tt>/{kid_value}</tt> sub-resource is specified in Sections <xref target="sec-transparency-service-keys" format="counter" sectionFormat="of" derivedContent="2.1"/> and <xref target="sec-individual-transparency-service-key" format="counter" sectionFormat="of" derivedContent="2.2"/>.</t>
+        <table anchor="tab-well-known-uri" align="center" pn="table-1">
+          <name slugifiedName="name-well-known-uris-registry">Well-Known URIs Registry</name>
+          <thead>
+            <tr>
+              <th align="left" colspan="1" rowspan="1">URI Suffix</th>
+              <th align="left" colspan="1" rowspan="1">Reference</th>
+              <th align="left" colspan="1" rowspan="1">Status</th>
+              <th align="left" colspan="1" rowspan="1">Change Controller</th>
+              <th align="left" colspan="1" rowspan="1">Related Information</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td align="left" colspan="1" rowspan="1">scitt-keys</td>
+              <td align="left" colspan="1" rowspan="1">RFC 10103</td>
+              <td align="left" colspan="1" rowspan="1">permanent</td>
+              <td align="left" colspan="1" rowspan="1">IETF</td>
+              <td align="left" colspan="1" rowspan="1">
+                <xref target="RFC9943" format="default" sectionFormat="of" derivedContent="RFC9943"/></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </section>
+  </middle>
+  <back>
+    <displayreference target="I-D.ietf-rats-epoch-markers" to="EPOCH-MARKERS"/>
+    <references anchor="sec-combined-references" pn="section-7">
+      <name slugifiedName="name-references">References</name>
+      <references anchor="sec-normative-references" pn="section-7.1">
+        <name slugifiedName="name-normative-references">Normative References</name>
+        <reference anchor="NIST.SP.800-57pt1r5" target="https://doi.org/10.6028/NIST.SP.800-57pt1r5" quoteTitle="true" derivedAnchor="NIST.SP.800-57pt1r5">
+          <front>
+            <title>Recommendation for Key Management: Part 1 - General</title>
+            <author initials="E." surname="Barker" fullname="Elaine Barker">
+              <organization showOnFrontPage="true"/>
+            </author>
+            <date year="2020" month="May"/>
+          </front>
+          <seriesInfo name="NIST" value="SP 800-57 Part 1 Revision 5"/>
+          <seriesInfo name="DOI" value="10.6028/NIST.SP.800-57pt1r5"/>
+          <refcontent>National Institute of Standards and Technology</refcontent>
+        </reference>
+        <reference anchor="RFC2119" target="https://www.rfc-editor.org/info/rfc2119" quoteTitle="true" derivedAnchor="RFC2119">
+          <front>
+            <title>Key words for use in RFCs to Indicate Requirement Levels</title>
+            <author fullname="S. Bradner" initials="S." surname="Bradner"/>
+            <date month="March" year="1997"/>
+            <abstract>
+              <t indent="0">In many standards track documents several words are used to signify the requirements in the specification. These words are often capitalized. This document defines these words as they should be interpreted in IETF documents. This document specifies an Internet Best Current Practices for the Internet Community, and requests discussion and suggestions for improvements.</t>
+            </abstract>
+          </front>
+          <seriesInfo name="BCP" value="14"/>
+          <seriesInfo name="RFC" value="2119"/>
+          <seriesInfo name="DOI" value="10.17487/RFC2119"/>
+        </reference>
+        <reference anchor="RFC3161" target="https://www.rfc-editor.org/info/rfc3161" quoteTitle="true" derivedAnchor="RFC3161">
+          <front>
+            <title>Internet X.509 Public Key Infrastructure Time-Stamp Protocol (TSP)</title>
+            <author fullname="C. Adams" initials="C." surname="Adams"/>
+            <author fullname="P. Cain" initials="P." surname="Cain"/>
+            <author fullname="D. Pinkas" initials="D." surname="Pinkas"/>
+            <author fullname="R. Zuccherato" initials="R." surname="Zuccherato"/>
+            <date month="August" year="2001"/>
+            <abstract>
+              <t indent="0">This document describes the format of a request sent to a Time Stamping Authority (TSA) and of the response that is returned. It also establishes several security-relevant requirements for TSA operation, with regards to processing requests to generate responses. [STANDARDS-TRACK]</t>
+            </abstract>
+          </front>
+          <seriesInfo name="RFC" value="3161"/>
+          <seriesInfo name="DOI" value="10.17487/RFC3161"/>
+        </reference>
+        <reference anchor="RFC4648" target="https://www.rfc-editor.org/info/rfc4648" quoteTitle="true" derivedAnchor="RFC4648">
+          <front>
+            <title>The Base16, Base32, and Base64 Data Encodings</title>
+            <author fullname="S. Josefsson" initials="S." surname="Josefsson"/>
+            <date month="October" year="2006"/>
+            <abstract>
+              <t indent="0">This document describes the commonly used base 64, base 32, and base 16 encoding schemes. It also discusses the use of line-feeds in encoded data, use of padding in encoded data, use of non-alphabet characters in encoded data, use of different encoding alphabets, and canonical encodings. [STANDARDS-TRACK]</t>
+            </abstract>
+          </front>
+          <seriesInfo name="RFC" value="4648"/>
+          <seriesInfo name="DOI" value="10.17487/RFC4648"/>
+        </reference>
+        <reference anchor="RFC7515" target="https://www.rfc-editor.org/info/rfc7515" quoteTitle="true" derivedAnchor="RFC7515">
+          <front>
+            <title>JSON Web Signature (JWS)</title>
+            <author fullname="M. Jones" initials="M." surname="Jones"/>
+            <author fullname="J. Bradley" initials="J." surname="Bradley"/>
+            <author fullname="N. Sakimura" initials="N." surname="Sakimura"/>
+            <date month="May" year="2015"/>
+            <abstract>
+              <t indent="0">JSON Web Signature (JWS) represents content secured with digital signatures or Message Authentication Codes (MACs) using JSON-based data structures. Cryptographic algorithms and identifiers for use with this specification are described in the separate JSON Web Algorithms (JWA) specification and an IANA registry defined by that specification. Related encryption capabilities are described in the separate JSON Web Encryption (JWE) specification.</t>
+            </abstract>
+          </front>
+          <seriesInfo name="RFC" value="7515"/>
+          <seriesInfo name="DOI" value="10.17487/RFC7515"/>
+        </reference>
+        <reference anchor="RFC8174" target="https://www.rfc-editor.org/info/rfc8174" quoteTitle="true" derivedAnchor="RFC8174">
+          <front>
+            <title>Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words</title>
+            <author fullname="B. Leiba" initials="B." surname="Leiba"/>
+            <date month="May" year="2017"/>
+            <abstract>
+              <t indent="0">RFC 2119 specifies common key words that may be used in protocol specifications. This document aims to reduce the ambiguity by clarifying that only UPPERCASE usage of the key words have the defined special meanings.</t>
+            </abstract>
+          </front>
+          <seriesInfo name="BCP" value="14"/>
+          <seriesInfo name="RFC" value="8174"/>
+          <seriesInfo name="DOI" value="10.17487/RFC8174"/>
+        </reference>
+        <reference anchor="RFC8615" target="https://www.rfc-editor.org/info/rfc8615" quoteTitle="true" derivedAnchor="RFC8615">
+          <front>
+            <title>Well-Known Uniform Resource Identifiers (URIs)</title>
+            <author fullname="M. Nottingham" initials="M." surname="Nottingham"/>
+            <date month="May" year="2019"/>
+            <abstract>
+              <t indent="0">This memo defines a path prefix for "well-known locations", "/.well-known/", in selected Uniform Resource Identifier (URI) schemes.</t>
+              <t indent="0">In doing so, it obsoletes RFC 5785 and updates the URI schemes defined in RFC 7230 to reserve that space. It also updates RFC 7595 to track URI schemes that support well-known URIs in their registry.</t>
+            </abstract>
+          </front>
+          <seriesInfo name="RFC" value="8615"/>
+          <seriesInfo name="DOI" value="10.17487/RFC8615"/>
+        </reference>
+        <reference anchor="RFC9052" target="https://www.rfc-editor.org/info/rfc9052" quoteTitle="true" derivedAnchor="RFC9052">
+          <front>
+            <title>CBOR Object Signing and Encryption (COSE): Structures and Process</title>
+            <author fullname="J. Schaad" initials="J." surname="Schaad"/>
+            <date month="August" year="2022"/>
+            <abstract>
+              <t indent="0">Concise Binary Object Representation (CBOR) is a data format designed for small code size and small message size. There is a need to be able to define basic security services for this data format. This document defines the CBOR Object Signing and Encryption (COSE) protocol. This specification describes how to create and process signatures, message authentication codes, and encryption using CBOR for serialization. This specification additionally describes how to represent cryptographic keys using CBOR.</t>
+              <t indent="0">This document, along with RFC 9053, obsoletes RFC 8152.</t>
+            </abstract>
+          </front>
+          <seriesInfo name="STD" value="96"/>
+          <seriesInfo name="RFC" value="9052"/>
+          <seriesInfo name="DOI" value="10.17487/RFC9052"/>
+        </reference>
+        <reference anchor="RFC9110" target="https://www.rfc-editor.org/info/rfc9110" quoteTitle="true" derivedAnchor="RFC9110">
+          <front>
+            <title>HTTP Semantics</title>
+            <author fullname="R. Fielding" initials="R." role="editor" surname="Fielding"/>
+            <author fullname="M. Nottingham" initials="M." role="editor" surname="Nottingham"/>
+            <author fullname="J. Reschke" initials="J." role="editor" surname="Reschke"/>
+            <date month="June" year="2022"/>
+            <abstract>
+              <t indent="0">The Hypertext Transfer Protocol (HTTP) is a stateless application-level protocol for distributed, collaborative, hypertext information systems. This document describes the overall architecture of HTTP, establishes common terminology, and defines aspects of the protocol that are shared by all versions. In this definition are core protocol elements, extensibility mechanisms, and the "http" and "https" Uniform Resource Identifier (URI) schemes.</t>
+              <t indent="0">This document updates RFC 3864 and obsoletes RFCs 2818, 7231, 7232, 7233, 7235, 7538, 7615, 7694, and portions of 7230.</t>
+            </abstract>
+          </front>
+          <seriesInfo name="STD" value="97"/>
+          <seriesInfo name="RFC" value="9110"/>
+          <seriesInfo name="DOI" value="10.17487/RFC9110"/>
+        </reference>
+        <reference anchor="RFC9111" target="https://www.rfc-editor.org/info/rfc9111" quoteTitle="true" derivedAnchor="RFC9111">
+          <front>
+            <title>HTTP Caching</title>
+            <author fullname="R. Fielding" initials="R." role="editor" surname="Fielding"/>
+            <author fullname="M. Nottingham" initials="M." role="editor" surname="Nottingham"/>
+            <author fullname="J. Reschke" initials="J." role="editor" surname="Reschke"/>
+            <date month="June" year="2022"/>
+            <abstract>
+              <t indent="0">The Hypertext Transfer Protocol (HTTP) is a stateless application-level protocol for distributed, collaborative, hypertext information systems. This document defines HTTP caches and the associated header fields that control cache behavior or indicate cacheable response messages.</t>
+              <t indent="0">This document obsoletes RFC 7234.</t>
+            </abstract>
+          </front>
+          <seriesInfo name="STD" value="98"/>
+          <seriesInfo name="RFC" value="9111"/>
+          <seriesInfo name="DOI" value="10.17487/RFC9111"/>
+        </reference>
+        <reference anchor="RFC9205" target="https://www.rfc-editor.org/info/rfc9205" quoteTitle="true" derivedAnchor="RFC9205">
+          <front>
+            <title>Building Protocols with HTTP</title>
+            <author fullname="M. Nottingham" initials="M." surname="Nottingham"/>
+            <date month="June" year="2022"/>
+            <abstract>
+              <t indent="0">Applications often use HTTP as a substrate to create HTTP-based APIs. This document specifies best practices for writing specifications that use HTTP to define new application protocols. It is written primarily to guide IETF efforts to define application protocols using HTTP for deployment on the Internet but might be applicable in other situations.</t>
+              <t indent="0">This document obsoletes RFC 3205.</t>
+            </abstract>
+          </front>
+          <seriesInfo name="BCP" value="56"/>
+          <seriesInfo name="RFC" value="9205"/>
+          <seriesInfo name="DOI" value="10.17487/RFC9205"/>
+        </reference>
+        <reference anchor="RFC9290" target="https://www.rfc-editor.org/info/rfc9290" quoteTitle="true" derivedAnchor="RFC9290">
+          <front>
+            <title>Concise Problem Details for Constrained Application Protocol (CoAP) APIs</title>
+            <author fullname="T. Fossati" initials="T." surname="Fossati"/>
+            <author fullname="C. Bormann" initials="C." surname="Bormann"/>
+            <date month="October" year="2022"/>
+            <abstract>
+              <t indent="0">This document defines a concise "problem detail" as a way to carry machine-readable details of errors in a Representational State Transfer (REST) response to avoid the need to define new error response formats for REST APIs for constrained environments. The format is inspired by, but intended to be more concise than, the problem details for HTTP APIs defined in RFC 7807.</t>
+            </abstract>
+          </front>
+          <seriesInfo name="RFC" value="9290"/>
+          <seriesInfo name="DOI" value="10.17487/RFC9290"/>
+        </reference>
+        <reference anchor="RFC9597" target="https://www.rfc-editor.org/info/rfc9597" quoteTitle="true" derivedAnchor="RFC9597">
+          <front>
+            <title>CBOR Web Token (CWT) Claims in COSE Headers</title>
+            <author fullname="T. Looker" initials="T." surname="Looker"/>
+            <author fullname="M.B. Jones" initials="M.B." surname="Jones"/>
+            <date month="June" year="2024"/>
+            <abstract>
+              <t indent="0">This document describes how to include CBOR Web Token (CWT) claims in the header parameters of any CBOR Object Signing and Encryption (COSE) structure. This functionality helps to facilitate applications that wish to make use of CWT claims in encrypted COSE structures and/or COSE structures featuring detached signatures, while having some of those claims be available before decryption and/or without inspecting the detached payload. Another use case is using CWT claims with payloads that are not CWT Claims Sets, including payloads that are not CBOR at all.</t>
+            </abstract>
+          </front>
+          <seriesInfo name="RFC" value="9597"/>
+          <seriesInfo name="DOI" value="10.17487/RFC9597"/>
+        </reference>
+        <reference anchor="RFC9679" target="https://www.rfc-editor.org/info/rfc9679" quoteTitle="true" derivedAnchor="RFC9679">
+          <front>
+            <title>CBOR Object Signing and Encryption (COSE) Key Thumbprint</title>
+            <author fullname="K. Isobe" initials="K." surname="Isobe"/>
+            <author fullname="H. Tschofenig" initials="H." surname="Tschofenig"/>
+            <author fullname="O. Steele" initials="O." surname="Steele"/>
+            <date month="December" year="2024"/>
+            <abstract>
+              <t indent="0">This specification defines a method for computing a hash value over a CBOR Object Signing and Encryption (COSE) Key. It specifies which fields within the COSE Key structure are included in the cryptographic hash computation, the process for creating a canonical representation of these fields, and how to hash the resulting byte sequence. The resulting hash value, referred to as a "thumbprint", can be used to identify or select the corresponding key.</t>
+            </abstract>
+          </front>
+          <seriesInfo name="RFC" value="9679"/>
+          <seriesInfo name="DOI" value="10.17487/RFC9679"/>
+        </reference>
+        <reference anchor="RFC9921" target="https://www.rfc-editor.org/info/rfc9921" quoteTitle="true" derivedAnchor="RFC9921">
+          <front>
+            <title>CBOR Object Signing and Encryption (COSE) Header Parameter for Timestamp Tokens as Defined in RFC 3161</title>
+            <author fullname="H. Birkholz" initials="H." surname="Birkholz"/>
+            <author fullname="T. Fossati" initials="T." surname="Fossati"/>
+            <author fullname="M. Riechert" initials="M." surname="Riechert"/>
+            <date month="February" year="2026"/>
+            <abstract>
+              <t indent="0">This document defines two CBOR Object Signing and Encryption (COSE) header parameters for incorporating timestamping based on RFC 3161 into COSE message structures (COSE_Sign and COSE_Sign1). This enables the use of established timestamping infrastructure per RFC 3161 in COSE-based protocols.</t>
+            </abstract>
+          </front>
+          <seriesInfo name="RFC" value="9921"/>
+          <seriesInfo name="DOI" value="10.17487/RFC9921"/>
+        </reference>
+        <reference anchor="RFC9943" target="https://www.rfc-editor.org/info/rfc9943" quoteTitle="true" derivedAnchor="RFC9943">
+          <front>
+            <title>An Architecture for Trustworthy and Transparent Digital Supply Chains</title>
+            <author fullname="H. Birkholz" initials="H." surname="Birkholz"/>
+            <author fullname="A. Delignat-Lavaud" initials="A." surname="Delignat-Lavaud"/>
+            <author fullname="C. Fournet" initials="C." surname="Fournet"/>
+            <author fullname="Y. Deshpande" initials="Y." surname="Deshpande"/>
+            <author fullname="S. Lasker" initials="S." surname="Lasker"/>
+            <date month="June" year="2026"/>
+            <abstract>
+              <t indent="0">Traceability in supply chains is a growing security concern. While Verifiable Data Structures (VDSs) have addressed specific issues, such as equivocation over digital certificates, they lack a universal architecture for all supply chains. This document defines such an architecture for single-issuer signed statement transparency. It ensures extensibility and interoperability between different transparency services as well as compliance with various auditing procedures and regulatory requirements.</t>
+            </abstract>
+          </front>
+          <seriesInfo name="RFC" value="9943"/>
+          <seriesInfo name="DOI" value="10.17487/RFC9943"/>
+        </reference>
+      </references>
+      <references anchor="sec-informative-references" pn="section-7.2">
+        <name slugifiedName="name-informative-references">Informative References</name>
+        <reference anchor="I-D.ietf-rats-epoch-markers" target="https://datatracker.ietf.org/doc/html/draft-ietf-rats-epoch-markers-09" quoteTitle="true" derivedAnchor="EPOCH-MARKERS">
+          <front>
+            <title>Epoch Markers</title>
+            <author fullname="Henk Birkholz" initials="H." surname="Birkholz">
+              <organization showOnFrontPage="true">Fraunhofer SIT</organization>
+            </author>
+            <author fullname="Thomas Fossati" initials="T." surname="Fossati">
+              <organization showOnFrontPage="true">NVIDIA</organization>
+            </author>
+            <author fullname="Wei Pan" initials="W." surname="Pan">
+              <organization showOnFrontPage="true">Huawei Technologies</organization>
+            </author>
+            <author fullname="Ionuț Mihalcea" initials="I." surname="Mihalcea">
+              <organization showOnFrontPage="true">Arm</organization>
+            </author>
+            <author fullname="Carsten Bormann" initials="C." surname="Bormann">
+              <organization showOnFrontPage="true">Universität Bremen TZI</organization>
+            </author>
+            <date day="16" month="November" year="2026"/>
+            <abstract>
+              <t indent="0">This document defines Epoch Markers as a means to establish a notion of freshness among actors in a distributed system. Epoch Markers are similar to "time ticks" and are produced and distributed by a dedicated system known as the Epoch Bell. Systems receiving Epoch Markers do not need to track freshness using their own understanding of time (e.g., via a local real-time clock). Instead, the reception of a specific Epoch Marker establishes a new epoch that is shared among all recipients. This document defines Epoch Marker types, including CBOR time tags, RFC 3161 TimeStampToken, and nonce-like structures. It also defines a CWT Claim to embed Epoch Markers in RFC 8392 CBOR Web Tokens, which serve as vehicles for signed protocol messages.</t>
+            </abstract>
+          </front>
+          <seriesInfo name="Internet-Draft" value="draft-ietf-rats-epoch-markers-09"/>
+          <refcontent>Work in Progress</refcontent>
+        </reference>
+        <reference anchor="RFC8792" target="https://www.rfc-editor.org/info/rfc8792" quoteTitle="true" derivedAnchor="RFC8792">
+          <front>
+            <title>Handling Long Lines in Content of Internet-Drafts and RFCs</title>
+            <author fullname="K. Watsen" initials="K." surname="Watsen"/>
+            <author fullname="E. Auerswald" initials="E." surname="Auerswald"/>
+            <author fullname="A. Farrel" initials="A." surname="Farrel"/>
+            <author fullname="Q. Wu" initials="Q." surname="Wu"/>
+            <date month="June" year="2020"/>
+            <abstract>
+              <t indent="0">This document defines two strategies for handling long lines in width-bounded text content. One strategy, called the "single backslash" strategy, is based on the historical use of a single backslash ('\') character to indicate where line-folding has occurred, with the continuation occurring with the first character that is not a space character (' ') on the next line. The second strategy, called the "double backslash" strategy, extends the first strategy by adding a second backslash character to identify where the continuation begins and is thereby able to handle cases not supported by the first strategy. Both strategies use a self-describing header enabling automated reconstitution of the original content.</t>
+            </abstract>
+          </front>
+          <seriesInfo name="RFC" value="8792"/>
+          <seriesInfo name="DOI" value="10.17487/RFC8792"/>
+        </reference>
+        <reference anchor="RFC9162" target="https://www.rfc-editor.org/info/rfc9162" quoteTitle="true" derivedAnchor="RFC9162">
+          <front>
+            <title>Certificate Transparency Version 2.0</title>
+            <author fullname="B. Laurie" initials="B." surname="Laurie"/>
+            <author fullname="E. Messeri" initials="E." surname="Messeri"/>
+            <author fullname="R. Stradling" initials="R." surname="Stradling"/>
+            <date month="December" year="2021"/>
+            <abstract>
+              <t indent="0">This document describes version 2.0 of the Certificate Transparency (CT) protocol for publicly logging the existence of Transport Layer Security (TLS) server certificates as they are issued or observed, in a manner that allows anyone to audit certification authority (CA) activity and notice the issuance of suspect certificates as well as to audit the certificate logs themselves. The intent is that eventually clients would refuse to honor certificates that do not appear in a log, effectively forcing CAs to add all issued certificates to the logs.</t>
+              <t indent="0">This document obsoletes RFC 6962. It also specifies a new TLS extension that is used to send various CT log artifacts.</t>
+              <t indent="0">Logs are network services that implement the protocol operations for submissions and queries that are defined in this document.</t>
+            </abstract>
+          </front>
+          <seriesInfo name="RFC" value="9162"/>
+          <seriesInfo name="DOI" value="10.17487/RFC9162"/>
+        </reference>
+      </references>
+    </references>
+    <section anchor="contributors" numbered="false" removeInRFC="false" toc="include" pn="section-appendix.a">
+      <name slugifiedName="name-contributors">Contributors</name>
+      <contact initials="O." surname="Steele" fullname="Orie Steele">
+        <organization showOnFrontPage="true">Transmute</organization>
+        <address>
+          <postal>
+            <country>United States of America</country>
+          </postal>
+          <email>orie@transmute.industries</email>
+        </address>
+      </contact>
+      <t indent="0" pn="section-appendix.a-1">Orie contributed examples, text, and URN structure to earlier draft versions of this specification.</t>
+      <contact initials="A." surname="Chamayou" fullname="Amaury Chamayou">
+        <organization showOnFrontPage="true">Microsoft</organization>
+        <address>
+          <postal>
+            <country>United Kingdom</country>
+          </postal>
+          <email>amaury.chamayou@microsoft.com</email>
+        </address>
+      </contact>
+      <t indent="0" pn="section-appendix.a-2">Amaury made crucial contributions that ensured interoperability between implementations, made the examples more expressive and consistent, and improved the overall quality of the document.</t>
+      <contact initials="D." surname="Brooks" fullname="Dick Brooks">
+        <organization showOnFrontPage="true">Business Cyber Guardian</organization>
+        <address>
+          <postal>
+            <country>United States of America</country>
+          </postal>
+          <email>dick@businesscyberguardian.com</email>
+        </address>
+      </contact>
+      <t indent="0" pn="section-appendix.a-3">Dick contributed use cases and helped improve the expressiveness and consistency of the examples.</t>
+      <contact initials="R. A." surname="Martin" fullname="Robert Martin">
+        <organization showOnFrontPage="true">MITRE Corporation</organization>
+        <address>
+          <postal>
+            <country>United States of America</country>
+          </postal>
+          <email>ramartin@mitre.org</email>
+        </address>
+      </contact>
+      <t indent="0" pn="section-appendix.a-4">Bob contributed use cases and helped author and improve the document.</t>
+      <contact initials="S." surname="Lasker" fullname="Steve Lasker">
+        <address>
+          <email>stevenlasker@hotmail.com</email>
+        </address>
+      </contact>
+      <t indent="0" pn="section-appendix.a-5">Steve contributed architectural insights, particularly around asynchronous operations, and participated in the initial writing of the document.</t>
+      <contact initials="N." surname="Bates" fullname="Nicole Bates">
+        <organization showOnFrontPage="true">Microsoft</organization>
+        <address>
+          <postal>
+            <country>United States of America</country>
+          </postal>
+          <email>nicolebates@microsoft.com</email>
+        </address>
+      </contact>
+      <t indent="0" pn="section-appendix.a-6">Nicole contributed reviews and edits that improved the quality of the text.</t>
+      <contact initials="R." surname="Williams" fullname="Roy Williams">
+        <address>
+          <postal>
+            <country>United States of America</country>
+          </postal>
+          <email>roywill@msn.com</email>
+        </address>
+      </contact>
+      <t indent="0" pn="section-appendix.a-7">Roy contributed the Receipt refresh use case and associated resource definition.</t>
+    </section>
+    <section anchor="authors-addresses" numbered="false" removeInRFC="false" toc="include" pn="section-appendix.b">
+      <name slugifiedName="name-authors-addresses">Authors' Addresses</name>
+      <author initials="H." surname="Birkholz" fullname="Henk Birkholz">
+        <organization abbrev="Fraunhofer SIT" showOnFrontPage="true">Fraunhofer SIT</organization>
+        <address>
+          <postal>
+            <street>Rheinstrasse 75</street>
+            <city>Darmstadt</city>
+            <code>64295</code>
+            <country>Germany</country>
+          </postal>
+          <email>henk.birkholz@ietf.contact</email>
+        </address>
+      </author>
+      <author initials="J." surname="Geater" fullname="Jon Geater">
+        <organization showOnFrontPage="true">Bowball Technologies Ltd</organization>
+        <address>
+          <postal>
+            <country>United Kingdom</country>
+          </postal>
+          <email>jonathan@bowball-tech.com</email>
+        </address>
+      </author>
+      <author initials="A." surname="Delignat-Lavaud" fullname="Antoine Delignat-Lavaud">
+        <organization showOnFrontPage="true">Microsoft Research</organization>
+        <address>
+          <postal>
+            <street>21 Station Road</street>
+            <city>Cambridge</city>
+            <code>CB1 2FB</code>
+            <country>United Kingdom</country>
+          </postal>
+          <email>antdl@microsoft.com</email>
+        </address>
+      </author>
+    </section>
+  </back>
+</rfc>
