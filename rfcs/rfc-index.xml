@@ -244535,6 +244535,7 @@ all customer flows.  [STANDARDS-TRACK]</p>
     <current-status>INFORMATIONAL</current-status>
     <publication-status>INFORMATIONAL</publication-status>
     <stream>INDEPENDENT</stream>
+    <errata-url>https://www.rfc-editor.org/errata/rfc6986</errata-url>
     <doi>10.17487/RFC6986</doi>
   </rfc-entry>
   <rfc-entry>
@@ -318571,6 +318572,7 @@ and allocation policy as interface types.  This document updates RFC
     <stream>IETF</stream>
     <area>ops</area>
     <wg_acronym>alto</wg_acronym>
+    <errata-url>https://www.rfc-editor.org/errata/rfc8896</errata-url>
     <doi>10.17487/RFC8896</doi>
   </rfc-entry>
   <rfc-entry>
@@ -349472,6 +349474,7 @@ been incorporated into this document. This document obsoletes RFC
     <stream>IETF</stream>
     <area>sec</area>
     <wg_acronym>gnap</wg_acronym>
+    <errata-url>https://www.rfc-editor.org/errata/rfc9635</errata-url>
     <doi>10.17487/RFC9635</doi>
   </rfc-entry>
   <rfc-entry>
@@ -364042,6 +364045,7 @@ implementations to interoperate with each other.</p>
     <stream>IETF</stream>
     <area>art</area>
     <wg_acronym>dmarc</wg_acronym>
+    <errata-url>https://www.rfc-editor.org/errata/rfc9990</errata-url>
     <doi>10.17487/RFC9990</doi>
   </rfc-entry>
   <rfc-entry>
@@ -367628,6 +367632,7 @@ implementations to interoperate with each other.</p>
     <stream>IETF</stream>
     <area>rtg</area>
     <wg_acronym>rtgwg</wg_acronym>
+    <errata-url>https://www.rfc-editor.org/errata/rfc10096</errata-url>
     <doi>10.17487/RFC10096</doi>
   </rfc-entry>
   <rfc-entry>
