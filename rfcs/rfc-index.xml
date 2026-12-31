@@ -367729,6 +367729,64 @@ implementations to interoperate with each other.</p>
     <doi>10.17487/RFC10099</doi>
   </rfc-entry>
   <rfc-entry>
+    <doc-id>RFC10100</doc-id>
+    <title>Token Status List (TSL)</title>
+    <author>
+      <name>T. Looker</name>
+    </author>
+    <author>
+      <name>P. Bastian</name>
+    </author>
+    <author>
+      <name>C. Bormann</name>
+    </author>
+    <date>
+      <month>December</month>
+      <year>2026</year>
+    </date>
+    <format>
+      <file-format>HTML</file-format>
+      <file-format>TXT</file-format>
+      <file-format>PDF</file-format>
+      <file-format>XML</file-format>
+    </format>
+    <page-count>61</page-count>
+    <keywords>
+      <kw>revocation</kw>
+      <kw>suspension</kw>
+      <kw>credential status</kw>
+      <kw>token status</kw>
+      <kw>status mechanism</kw>
+      <kw>Status List Token</kw>
+      <kw>Referenced Token</kw>
+      <kw>compressed bit array</kw>
+      <kw>JSON Web Token</kw>
+      <kw>JWT</kw>
+      <kw>CBOR Web Token</kw>
+      <kw>CWT</kw>
+      <kw>SD-JWT</kw>
+      <kw>SD-JWT VC</kw>
+      <kw>ISO mdoc</kw>
+      <kw>mdoc</kw>
+      <kw>mDL</kw>
+      <kw>JOSE</kw>
+      <kw>COSE</kw>
+      <kw>OAuth</kw>
+      <kw>digital credentials</kw>
+      <kw>verifiable credentials</kw>
+    </keywords>
+    <abstract>
+      <p>This specification defines a status mechanism called Token Status List (TSL), along with data structures and processing rules for representing the status of tokens secured by JSON Object Signing and Encryption (JOSE) or CBOR Object Signing and Encryption (COSE), such as JSON Web Tokens (JWTs), Selective Disclosure JWTs (SD-JWTs), CBOR Web Tokens (CWTs), Selective Disclosure CBOR Web Tokens (SD-CWTs), and ISO mdoc. It also defines an extension point and registries for future status mechanisms.</p>
+    </abstract>
+    <draft>draft-ietf-oauth-status-list-22</draft>
+    <current-status>PROPOSED STANDARD</current-status>
+    <publication-status>PROPOSED STANDARD</publication-status>
+    <stream>IETF</stream>
+    <area>sec</area>
+    <wg_acronym>oauth</wg_acronym>
+    <doi>10.17487/RFC10100</doi>
+  </rfc-entry>
+  <rfc-entry>
     <doc-id>RFC10101</doc-id>
     <title>Virtual Private Network (VPN) Prefix Outbound Route Filter (ORF) for BGP-4</title>
     <author>

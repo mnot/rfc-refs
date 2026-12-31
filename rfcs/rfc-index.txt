@@ -5,7 +5,7 @@
                              RFC INDEX
                            -------------
 
-(CREATED ON: 12/29/2026.)
+(CREATED ON: 12/30/2026.)
 
 This file contains citations for all RFCs in numeric order.
 
@@ -43061,6 +43061,10 @@ See the RFC Editor Web page http://www.rfc-editor.org
       B. Lengyel, Ed., H. Li. December 2026. (Format: HTML, TXT, PDF,
       XML) (Updates RFC8040, RFC8526) (Status: PROPOSED STANDARD) (DOI:
       10.17487/RFC10099)
+
+10100 Token Status List (TSL). T. Looker, P. Bastian, C. Bormann.
+      December 2026. (Format: HTML, TXT, PDF, XML) (Status: PROPOSED
+      STANDARD) (DOI: 10.17487/RFC10100)
 
 10101 Virtual Private Network (VPN) Prefix Outbound Route Filter (ORF)
       for BGP-4. W. Wang, A. Wang, H. Wang, G. Mishra, J. Dong. December
