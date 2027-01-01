@@ -218261,6 +218261,9 @@ implement, it is optional to invoke.  [STANDARDS-TRACK]</p>
     <obsoletes>
       <doc-id>RFC2965</doc-id>
     </obsoletes>
+    <obsoleted-by>
+      <doc-id>RFC10025</doc-id>
+    </obsoleted-by>
     <current-status>PROPOSED STANDARD</current-status>
     <publication-status>PROPOSED STANDARD</publication-status>
     <stream>IETF</stream>
@@ -365285,6 +365288,54 @@ implementations to interoperate with each other.</p>
     <area>sec</area>
     <wg_acronym>tls</wg_acronym>
     <doi>10.17487/RFC10024</doi>
+  </rfc-entry>
+  <rfc-entry>
+    <doc-id>RFC10025</doc-id>
+    <title>Cookies: HTTP State Management Mechanism</title>
+    <author>
+      <name>S. Bingler</name>
+      <title>Editor</title>
+    </author>
+    <author>
+      <name>M. West</name>
+      <title>Editor</title>
+    </author>
+    <author>
+      <name>J. Wilander</name>
+      <title>Editor</title>
+    </author>
+    <date>
+      <month>December</month>
+      <year>2026</year>
+    </date>
+    <format>
+      <file-format>HTML</file-format>
+      <file-format>TXT</file-format>
+      <file-format>PDF</file-format>
+      <file-format>XML</file-format>
+    </format>
+    <page-count>50</page-count>
+    <keywords>
+      <kw>cookie</kw>
+      <kw>set-cookie</kw>
+      <kw>cookie2</kw>
+      <kw>set-cookie2</kw>
+      <kw>auth</kw>
+      <kw>authentication</kw>
+    </keywords>
+    <abstract>
+      <p>This document defines the HTTP "Cookie" and "Set-Cookie" header fields. These header fields can be used by HTTP servers to store state (called cookies) at HTTP user agents, letting the servers maintain a stateful session over the mostly stateless HTTP protocol. Although cookies have many historical flaws that degrade their security and privacy, the "Cookie" and "Set-Cookie" header fields are widely used on the Internet. This document obsoletes RFC 6265.</p>
+    </abstract>
+    <draft>draft-ietf-httpbis-rfc6265bis-22</draft>
+    <obsoletes>
+      <doc-id>RFC6265</doc-id>
+    </obsoletes>
+    <current-status>PROPOSED STANDARD</current-status>
+    <publication-status>PROPOSED STANDARD</publication-status>
+    <stream>IETF</stream>
+    <area>wit</area>
+    <wg_acronym>httpbis</wg_acronym>
+    <doi>10.17487/RFC10025</doi>
   </rfc-entry>
   <rfc-entry>
     <doc-id>RFC10026</doc-id>
